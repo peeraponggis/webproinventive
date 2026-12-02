@@ -1117,7 +1117,7 @@
             "th": "เปิดใช้งานระบบออกแบบ Solar PV ออนไลน์ — ออกแบบ คำนวณ ส่งออก ครบจบในเว็บ",
             "en": "Open the online Solar PV design system — design, calculate, export all in web"
           },
-          "href": "https://aisolar.dev/index.html",
+          "href": "https://aisolar.dev/trial/",
           "icon": "⚡",
           "action": {
             "th": "เปิดใช้งาน →",
