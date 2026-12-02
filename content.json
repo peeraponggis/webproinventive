@@ -442,7 +442,7 @@
       {
         "id": "seo-sitemap",
         "label": "sitemap.xml",
-        "status": "pending",
+        "status": "partial",
         "note": "สร้างตอน build"
       },
       {
@@ -698,7 +698,7 @@
   ],
   "contact": {
     "phone": "080-028-2399",
-    "email": "info@proinventive.co.th",
+    "email": "info@proinventive.co.th,peerapong@proinventive.co.th",
     "address": {
       "th": "59/6 หมู่ 7 ต.ไทรน้อย อ.ไทรน้อย จ.นนทบุรี 11150",
       "en": "59/6 Moo 7, Sai Noi, Nonthaburi 11150, Thailand"
@@ -821,18 +821,18 @@
               "en": "Smart Energy Management"
             },
             "desc": {
-              "th": "ผสานเทคโนโลยี IoT, AI และ Big Data เข้ากับระบบพลังงาน เพื่อการบริหารจัดการที่ฉลาดขึ้น และวิเคราะห์ประสิทธิภาพแบบเรียลไทม์",
-              "en": "IoT, AI and Big Data woven into the energy system for smarter management and real-time performance analysis."
+              "th": "ผสานเทคโนโลยี IoT, AI และ Big Data เข้ากับระบบพลังงาน เพื่อการบริหารจัดการที่ฉลาดขึ้น และวิเคราะห์ประสิทธิภาพแบบเรียลไทม์ เชี่ยวชาญการออกแบบระบบเชิงพาณิชย์และอุตสาหกรรม ระบบจัดเก็บพลังงาน และการลดค่าความต้องการไฟฟ้าสูงสุด เพื่อพลังงานที่ต่อเนื่องและมีเสถียรภาพ",
+              "en": "IoT, AI and Big Data woven into the energy system for smarter management and real-time performance analysis. Specialists in Commercial & Industrial system design, Energy Storage Systems, and peak shaving to reduce demand charges — for stable, continuous power."
             }
           },
           {
             "id": "a2",
             "title": {
-              "th": "C&I · ESS · Peak Shaving",
-              "en": "C&I · ESS · Peak Shaving"
+              "th": "หลักสูตรการอบรม",
+              "en": "Training Course"
             },
             "desc": {
-              "th": "เชี่ยวชาญการออกแบบระบบเชิงพาณิชย์และอุตสาหกรรม ระบบจัดเก็บพลังงาน และการลดค่าความต้องการไฟฟ้าสูงสุด เพื่อพลังงานที่ต่อเนื่องและมีเสถียรภาพ",
+              "th": "กว่า 10 ปี ของการจัดการ",
               "en": "Specialists in Commercial & Industrial system design, Energy Storage Systems, and peak shaving to reduce demand charges — for stable, continuous power."
             }
           },
