@@ -1196,6 +1196,81 @@
         "en": "Pi Tasks is a JS-driven Kanban board — content not managed through this CMS"
       },
       "file": "pi_tasks/index.html"
+    },
+    "packages": {
+      "header": {
+        "title": {
+          "th": "เลือก Package ASC Studio",
+          "en": "Choose ASC Studio Package"
+        },
+        "sub": {
+          "th": "เลือกแพ็คเกจที่เหมาะกับการใช้งานของคุณ — ทดลองฟรี, Starter, Pro",
+          "en": "Choose the right package for you — Free trial, Starter, Pro"
+        }
+      },
+      "cards": [
+        {
+          "id": "pkg-trial",
+          "name": { "th": "ทดลองใช้งาน", "en": "Free Trial" },
+          "price": { "th": "ฟรี 5 วัน", "en": "Free 5 days" },
+          "f1": { "th": "เปิดใช้ได้ทันที ไม่ต้องสมัคร", "en": "Start instantly, no sign-up" },
+          "f2": { "th": "ทดลองฟีเจอร์ครบทุกระบบ", "en": "Try every feature" },
+          "f3": { "th": "ส่งออก PDF ได้", "en": "PDF export" },
+          "f4": { "th": "จำกัด 2 โปรเจกต์", "en": "Limited to 2 projects" },
+          "action": { "th": "เริ่มทดลองใช้", "en": "Start trial" },
+          "href": "https://aisolar.dev/index.html",
+          "featured": false
+        },
+        {
+          "id": "pkg-training",
+          "name": { "th": "Training", "en": "Training" },
+          "price": { "th": "อบรมการใช้งาน", "en": "Usage training" },
+          "f1": { "th": "อบรมพร้อมทีมช่าง 1 วัน", "en": "1-day training with technician team" },
+          "f2": { "th": "คู่มือการใช้งานภาษาไทย", "en": "Thai user manual" },
+          "f3": { "th": "วิดีโอสอนใช้ทุกฟีเจอร์", "en": "Video tutorials for every feature" },
+          "f4": { "th": "ซัพพอร์ตหลังอบรม 30 วัน", "en": "30-day post-training support" },
+          "action": { "th": "สอบถามรายละเอียด", "en": "Contact us" },
+          "href": "mailto:info@proinventive.co.th?subject=สนใจแพ็คเกจ Training ASC Studio",
+          "featured": false
+        },
+        {
+          "id": "pkg-starter",
+          "name": { "th": "Starter", "en": "Starter" },
+          "price": { "th": "สำหรับเริ่มต้นใช้งานจริง", "en": "For real-world production use" },
+          "f1": { "th": "ไม่จำกัดจำนวนโปรเจกต์", "en": "Unlimited projects" },
+          "f2": { "th": "ส่งออก PDF / DXF", "en": "PDF / DXF export" },
+          "f3": { "th": "คำนวณ BOQ อัตโนมัติ", "en": "Automatic BOQ calculation" },
+          "f4": { "th": "อัปเดตฟีเจอร์ใหม่ 1 ปี", "en": "1-year feature updates" },
+          "f5": { "th": "ซัพพอร์ตออนไลน์", "en": "Online support" },
+          "action": { "th": "เลือกแพ็คเกจนี้", "en": "Choose this package" },
+          "href": "mailto:info@proinventive.co.th?subject=สนใจแพ็คเกจ Starter ASC Studio",
+          "featured": true
+        },
+        {
+          "id": "pkg-pro",
+          "name": { "th": "Pro", "en": "Pro" },
+          "price": { "th": "สำหรับมืออาชีพ", "en": "For professionals" },
+          "f1": { "th": "ทุกอย่างใน Starter", "en": "Everything in Starter" },
+          "f2": { "th": "ผู้ช่วย AI ออกแบบอัตโนมัติ", "en": "AI-powered auto design assistant" },
+          "f3": { "th": "เชื่อมต่อระบบ CRM-Pi", "en": "CRM-Pi integration" },
+          "f4": { "th": "รายงาน Dashboard ผู้บริหาร", "en": "Executive dashboard reports" },
+          "f5": { "th": "ซัพพอร์ตตรง + อบรมทีม", "en": "Direct support + team training" },
+          "action": { "th": "สอบถามรายละเอียด", "en": "Contact us" },
+          "href": "mailto:info@proinventive.co.th?subject=สนใจแพ็คเกจ Pro ASC Studio",
+          "featured": false
+        }
+      ],
+      "note": {
+        "th": "ทุกแพ็คเกจรวมอัปเดตซอฟต์แวร์ · สอบถามราคาและโปรโมชั่นพิเศษได้ที่ทีมงาน",
+        "en": "All packages include software updates · Contact us for pricing and special offers"
+      }
+    },
+    "index2": {
+      "note": {
+        "th": "หน้าแรกเก่า (ไม่มีลิงก์จากหน้าอื่น) — เนื้อหาส่วนใหญ่ใช้ i18n.js ไม่ได้ผ่าน CMS",
+        "en": "Legacy homepage (not linked from other pages) — most content uses i18n.js, not CMS"
+      },
+      "file": "index2.html"
     }
   }
 }

@@ -179,8 +179,14 @@ body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 
         <button data-section="page-platform" onclick="showSection('page-platform')">
           <span class="icon">⚡</span> Energy Platform
         </button>
+        <button data-section="page-packages" onclick="showSection('page-packages')">
+          <span class="icon">💰</span> Packages
+        </button>
         <button data-section="page-pitasks" onclick="showSection('page-pitasks')">
           <span class="icon">🗒️</span> Pi Tasks
+        </button>
+        <button data-section="page-index2" onclick="showSection('page-index2')">
+          <span class="icon">📄</span> หน้าแรก (เก่า)
         </button>
       </div>
 
@@ -272,7 +278,9 @@ function showSection(id){
     'page-demo': renderPageDemo,
     'page-ascs': renderPageAscs,
     'page-platform': renderPagePlatform,
+    'page-packages': renderPagePackages,
     'page-pitasks': renderPagePiTasks,
+    'page-index2': renderPageIndex2,
     'nav': renderNav,
     'ecosystem': renderEcosystem,
     'projects': renderProjects,
@@ -295,7 +303,9 @@ function renderOverview(el){
     {icon:'🎬', title:'Demo', desc:'Hero, U-Projects Videos, ASC Demo, SaaS Demo', file:'demo.html', section:'page-demo'},
     {icon:'☀️', title:'Solar PV Design (ascs)', desc:'Hero, 3 Cards: Demo, Package, ASC Studio', file:'ascs.html', section:'page-ascs'},
     {icon:'⚡', title:'Energy Platform', desc:'Hero, 3 Cards: PVCAL, Site Survey, SolarMatch', file:'platform.html', section:'page-platform'},
-    {icon:'🗒️', title:'Pi Tasks', desc:'Kanban board (JS-driven, ไม่จัดการผ่าน CMS)', file:'pi_tasks/index.html', section:'page-pitasks'}
+    {icon:'💰', title:'Packages (ASC Studio)', desc:'4 แพ็คเกจ: ทดลอง, Training, Starter, Pro', file:'packages.html', section:'page-packages'},
+    {icon:'🗒️', title:'Pi Tasks', desc:'Kanban board (JS-driven, ไม่จัดการผ่าน CMS)', file:'pi_tasks/index.html', section:'page-pitasks'},
+    {icon:'📄', title:'หน้าแรก (เก่า)', desc:'Legacy homepage — ไม่มีลิงก์จากหน้าอื่น', file:'index2.html', section:'page-index2'}
   ];
 
   var h = '<h1>Admin CMS — ภาพรวม</h1><p class="subtitle">จัดการเนื้อหาทุกหน้าของเว็บ PROINVENTIVE ผ่าน content.json — คลิกที่การ์ดเพื่อแก้ไข</p>';
@@ -718,6 +728,79 @@ function renderPagePiTasks(el){
   h += '<div class="field"><label>หมายเหตุ (ไทย)</label><input value="' + esc(pg.note ? pg.note.th : '') + '" onchange="ensurePath(\'pages.piTasks.note\');setVal(\'pages.piTasks.note.th\',this.value)"></div>';
   h += '<div class="field"><label>หมายเหตุ (อังกฤษ)</label><input value="' + esc(pg.note ? pg.note.en : '') + '" onchange="ensurePath(\'pages.piTasks.note\');setVal(\'pages.piTasks.note.en\',this.value)"></div>';
   h += '</div></div>';
+  el.innerHTML = h;
+}
+
+
+/* ── Packages (packages.html) ── */
+function renderPagePackages(el){
+  var pg = DATA.pages && DATA.pages.packages ? DATA.pages.packages : {};
+  var h = '<h1>💰 Packages — packages.html</h1><p class="subtitle">หน้าเลือกแพ็คเกจ ASC Studio — 4 การ์ด: ทดลอง, Training, Starter, Pro</p>';
+
+  /* Header */
+  h += '<div class="sub-head">Header Section</div>';
+  h += '<div class="card">';
+  h += thEnRow('pages.packages.header.title', 'Title', pg.header && pg.header.title ? pg.header.title : {});
+  h += thEnRow('pages.packages.header.sub', 'Sub', pg.header && pg.header.sub ? pg.header.sub : {});
+  h += '</div>';
+
+  /* Package Cards */
+  h += '<div class="sub-head">Package Cards (' + (pg.cards ? pg.cards.length : 0) + ')</div>';
+  if(pg.cards){
+    pg.cards.forEach(function(c, i){
+      var featCount = 0;
+      for(var k in c) if(/^f\d+$/.test(k)) featCount++;
+      h += '<div class="card' + (c.featured ? '' : '') + '"><div class="card-head">' +
+        '<span class="card-icon">' + (c.featured ? '⭐' : '📦') + '</span>' +
+        '<div style="flex:1"><div class="card-title">' + esc(c.name ? c.name.th : '') + ' / ' + esc(c.name ? c.name.en : '') + '</div>' +
+        '<div class="card-desc">' + esc(c.price ? c.price.th : '') + ' · ' + featCount + ' features</div></div>' +
+        (c.featured ? '<span class="badge visible">แนะนำ</span>' : '') +
+        '<button class="btn sm" onclick="toggleEditor(this)">แก้ไข</button>' +
+      '</div>' +
+      '<div class="card-editor">' +
+        thEnRow('pages.packages.cards[' + i + '].name', 'ชื่อแพ็คเกจ', c.name || {}) +
+        thEnRow('pages.packages.cards[' + i + '].price', 'ราคา/คำอธิบาย', c.price || {}) +
+        '<div class="field"><label>Link (href)</label><input class="url-input" value="' + esc(c.href || '') + '" onchange="setVal(\'pages.packages.cards[' + i + '].href\',this.value)"></div>' +
+        thEnRow('pages.packages.cards[' + i + '].action', 'ป้ายปุ่ม', c.action || {}) +
+        '<div class="field"><label>แนะนำ (Featured)</label><select onchange="setVal(\'pages.packages.cards[' + i + '].featured\',this.value===\'true\');showSection(\'page-packages\')">' +
+          '<option value="false"' + (!c.featured ? ' selected' : '') + '>ปกติ</option>' +
+          '<option value="true"' + (c.featured ? ' selected' : '') + '>แนะนำ ⭐</option>' +
+        '</select></div>' +
+        '<div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px">' +
+          '<div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">รายการฟีเจอร์</div>';
+
+      for(var fi = 1; fi <= 6; fi++){
+        var fk = 'f' + fi;
+        if(c[fk]){
+          h += thEnRow('pages.packages.cards[' + i + '].' + fk, 'ฟีเจอร์ ' + fi, c[fk]);
+        }
+      }
+
+      h += '</div></div></div>';
+    });
+  }
+
+  /* Note */
+  h += '<div class="sub-head">หมายเหตุใต้การ์ด</div>';
+  h += '<div class="card">';
+  h += thEnRow('pages.packages.note', 'หมายเหตุ', pg.note || {});
+  h += '</div>';
+
+  el.innerHTML = h;
+}
+
+/* ── หน้าแรก (เก่า) index2.html ── */
+function renderPageIndex2(el){
+  var pg = DATA.pages && DATA.pages.index2 ? DATA.pages.index2 : {};
+  var h = '<h1>📄 หน้าแรก (เก่า) — index2.html</h1><p class="subtitle">Legacy homepage — ไม่มีลิงก์จากหน้าอื่น</p>';
+  h += '<div class="warn-box">' + esc(pg.note ? pg.note.th : 'หน้าแรกเก่า — เนื้อหาส่วนใหญ่ใช้ i18n.js ไม่ได้ผ่าน CMS') + '</div>';
+  h += '<div class="card">';
+  h += '<div class="field"><label>File Path</label><input class="url-input" value="' + esc(pg.file || 'index2.html') + '" disabled></div>';
+  h += '<div class="row">';
+  h += '<div class="field"><label>หมายเหตุ (ไทย)</label><input value="' + esc(pg.note ? pg.note.th : '') + '" onchange="ensurePath(\'pages.index2.note\');setVal(\'pages.index2.note.th\',this.value)"></div>';
+  h += '<div class="field"><label>หมายเหตุ (อังกฤษ)</label><input value="' + esc(pg.note ? pg.note.en : '') + '" onchange="ensurePath(\'pages.index2.note\');setVal(\'pages.index2.note.en\',this.value)"></div>';
+  h += '</div></div>';
+  h += '<div class="info-box">หน้านี้เป็น legacy — เนื้อหาส่วนใหญ่ hardcode ใน HTML และใช้ i18n.js (ไม่ได้ผ่าน content.json) ถ้าต้องการแก้ไขให้แจ้งทีมพัฒนา</div>';
   el.innerHTML = h;
 }
 

@@ -14,6 +14,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="i18n.js?v=20261202001" defer></script>
+    <script src="content.js?v=20261202001" defer></script>
+    <script src="counter.js?v=20261202001" defer></script>
     <style>
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'Noto Sans Thai','Inter',sans-serif;background:#fffbf5;color:#44403c;min-height:100vh}
@@ -46,6 +49,14 @@
 
     .pkg-note{text-align:center;padding:0 24px 40px;font-size:13px;color:#78716c;max-width:600px;margin:0 auto}
 
+    .pkg-footer{text-align:center;padding:16px 24px 32px;font-size:12px;color:#a8a29e}
+    .pkg-footer .visit-counter{margin-top:8px;font-size:13px;color:#78716c}
+    .pkg-footer .visit-counter strong{color:#7c3aed;font-weight:700}
+
+    .pkg-lang{position:absolute;top:12px;right:16px}
+    .pkg-lang button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;font-family:inherit}
+    .pkg-lang button:hover{background:rgba(255,255,255,.15)}
+
     @media(max-width:600px){
         .pkg-grid{grid-template-columns:1fr}
         .pkg-header h1{font-size:22px}
@@ -54,69 +65,83 @@
 </head>
 <body>
 
-<div class="pkg-header">
+<div class="pkg-header" style="position:relative">
+    <div class="pkg-lang"><button onclick="toggleLang()">TH / EN</button></div>
     <a href="index.html">← กลับหน้าหลัก</a>
     <br>
     <img class="pkg-logo" src="img/promo/asc-studio/ascs.jpg" alt="ASC Studio">
-    <h1>เลือก Package ASC Studio</h1>
-    <p>เลือกแพ็คเกจที่เหมาะกับการใช้งานของคุณ — ทดลองฟรี, Starter, Pro</p>
+    <h1 data-cms="pages.packages.header.title">เลือก Package ASC Studio</h1>
+    <p data-cms="pages.packages.header.sub">เลือกแพ็คเกจที่เหมาะกับการใช้งานของคุณ — ทดลองฟรี, Starter, Pro</p>
 </div>
 
 <div class="pkg-grid">
     <div class="pkg-card">
-        <div class="pkg-name">ทดลองใช้งาน</div>
-        <div class="pkg-price">ฟรี 5 วัน</div>
+        <div class="pkg-name" data-cms="pages.packages.cards#pkg-trial.name">ทดลองใช้งาน</div>
+        <div class="pkg-price" data-cms="pages.packages.cards#pkg-trial.price">ฟรี 5 วัน</div>
         <ul class="pkg-features">
-            <li>เปิดใช้ได้ทันที ไม่ต้องสมัคร</li>
-            <li>ทดลองฟีเจอร์ครบทุกระบบ</li>
-            <li>ส่งออก PDF ได้</li>
-            <li>จำกัด 2 โปรเจกต์</li>
+            <li data-cms="pages.packages.cards#pkg-trial.f1">เปิดใช้ได้ทันที ไม่ต้องสมัคร</li>
+            <li data-cms="pages.packages.cards#pkg-trial.f2">ทดลองฟีเจอร์ครบทุกระบบ</li>
+            <li data-cms="pages.packages.cards#pkg-trial.f3">ส่งออก PDF ได้</li>
+            <li data-cms="pages.packages.cards#pkg-trial.f4">จำกัด 2 โปรเจกต์</li>
         </ul>
-        <a href="https://aisolar.dev/index.html" target="_blank" rel="noopener" class="pkg-btn pkg-btn-outline">เริ่มทดลองใช้</a>
+        <a data-cms="pages.packages.cards#pkg-trial.action" data-cms-attr="href:pages.packages.cards#pkg-trial.href" href="https://aisolar.dev/index.html" target="_blank" rel="noopener" class="pkg-btn pkg-btn-outline">เริ่มทดลองใช้</a>
     </div>
 
     <div class="pkg-card">
-        <div class="pkg-name">Training</div>
-        <div class="pkg-price">อบรมการใช้งาน</div>
+        <div class="pkg-name" data-cms="pages.packages.cards#pkg-training.name">Training</div>
+        <div class="pkg-price" data-cms="pages.packages.cards#pkg-training.price">อบรมการใช้งาน</div>
         <ul class="pkg-features">
-            <li>อบรมพร้อมทีมช่าง 1 วัน</li>
-            <li>คู่มือการใช้งานภาษาไทย</li>
-            <li>วิดีโอสอนใช้ทุกฟีเจอร์</li>
-            <li>ซัพพอร์ตหลังอบรม 30 วัน</li>
+            <li data-cms="pages.packages.cards#pkg-training.f1">อบรมพร้อมทีมช่าง 1 วัน</li>
+            <li data-cms="pages.packages.cards#pkg-training.f2">คู่มือการใช้งานภาษาไทย</li>
+            <li data-cms="pages.packages.cards#pkg-training.f3">วิดีโอสอนใช้ทุกฟีเจอร์</li>
+            <li data-cms="pages.packages.cards#pkg-training.f4">ซัพพอร์ตหลังอบรม 30 วัน</li>
         </ul>
-        <a href="mailto:giskku@gmail.com?subject=สนใจแพ็คเกจ Training ASC Studio" class="pkg-btn pkg-btn-outline">สอบถามรายละเอียด</a>
+        <a data-cms="pages.packages.cards#pkg-training.action" data-cms-attr="href:pages.packages.cards#pkg-training.href" href="mailto:info@proinventive.co.th?subject=สนใจแพ็คเกจ Training ASC Studio" class="pkg-btn pkg-btn-outline">สอบถามรายละเอียด</a>
     </div>
 
     <div class="pkg-card featured">
-        <div class="pkg-name">Starter</div>
-        <div class="pkg-price">สำหรับเริ่มต้นใช้งานจริง</div>
+        <div class="pkg-name" data-cms="pages.packages.cards#pkg-starter.name">Starter</div>
+        <div class="pkg-price" data-cms="pages.packages.cards#pkg-starter.price">สำหรับเริ่มต้นใช้งานจริง</div>
         <ul class="pkg-features">
-            <li>ไม่จำกัดจำนวนโปรเจกต์</li>
-            <li>ส่งออก PDF / DXF</li>
-            <li>คำนวณ BOQ อัตโนมัติ</li>
-            <li>อัปเดตฟีเจอร์ใหม่ 1 ปี</li>
-            <li>ซัพพอร์ตออนไลน์</li>
+            <li data-cms="pages.packages.cards#pkg-starter.f1">ไม่จำกัดจำนวนโปรเจกต์</li>
+            <li data-cms="pages.packages.cards#pkg-starter.f2">ส่งออก PDF / DXF</li>
+            <li data-cms="pages.packages.cards#pkg-starter.f3">คำนวณ BOQ อัตโนมัติ</li>
+            <li data-cms="pages.packages.cards#pkg-starter.f4">อัปเดตฟีเจอร์ใหม่ 1 ปี</li>
+            <li data-cms="pages.packages.cards#pkg-starter.f5">ซัพพอร์ตออนไลน์</li>
         </ul>
-        <a href="mailto:giskku@gmail.com?subject=สนใจแพ็คเกจ Starter ASC Studio" class="pkg-btn pkg-btn-solid">เลือกแพ็คเกจนี้</a>
+        <a data-cms="pages.packages.cards#pkg-starter.action" data-cms-attr="href:pages.packages.cards#pkg-starter.href" href="mailto:info@proinventive.co.th?subject=สนใจแพ็คเกจ Starter ASC Studio" class="pkg-btn pkg-btn-solid">เลือกแพ็คเกจนี้</a>
     </div>
 
     <div class="pkg-card">
-        <div class="pkg-name">Pro</div>
-        <div class="pkg-price">สำหรับมืออาชีพ</div>
+        <div class="pkg-name" data-cms="pages.packages.cards#pkg-pro.name">Pro</div>
+        <div class="pkg-price" data-cms="pages.packages.cards#pkg-pro.price">สำหรับมืออาชีพ</div>
         <ul class="pkg-features">
-            <li>ทุกอย่างใน Starter</li>
-            <li>ผู้ช่วย AI ออกแบบอัตโนมัติ</li>
-            <li>เชื่อมต่อระบบ CRM-Pi</li>
-            <li>รายงาน Dashboard ผู้บริหาร</li>
-            <li>ซัพพอร์ตตรง + อบรมทีม</li>
+            <li data-cms="pages.packages.cards#pkg-pro.f1">ทุกอย่างใน Starter</li>
+            <li data-cms="pages.packages.cards#pkg-pro.f2">ผู้ช่วย AI ออกแบบอัตโนมัติ</li>
+            <li data-cms="pages.packages.cards#pkg-pro.f3">เชื่อมต่อระบบ CRM-Pi</li>
+            <li data-cms="pages.packages.cards#pkg-pro.f4">รายงาน Dashboard ผู้บริหาร</li>
+            <li data-cms="pages.packages.cards#pkg-pro.f5">ซัพพอร์ตตรง + อบรมทีม</li>
         </ul>
-        <a href="mailto:giskku@gmail.com?subject=สนใจแพ็คเกจ Pro ASC Studio" class="pkg-btn pkg-btn-outline">สอบถามรายละเอียด</a>
+        <a data-cms="pages.packages.cards#pkg-pro.action" data-cms-attr="href:pages.packages.cards#pkg-pro.href" href="mailto:info@proinventive.co.th?subject=สนใจแพ็คเกจ Pro ASC Studio" class="pkg-btn pkg-btn-outline">สอบถามรายละเอียด</a>
     </div>
 </div>
 
-<div class="pkg-note">
+<div class="pkg-note" data-cms="pages.packages.note">
     ทุกแพ็คเกจรวมอัปเดตซอฟต์แวร์ · สอบถามราคาและโปรโมชั่นพิเศษได้ที่ทีมงาน
 </div>
 
+<div class="pkg-footer">
+    © PROINVENTIVE
+    <div class="visit-counter" hidden></div>
+</div>
+
+<script>
+function toggleLang(){
+    if(window.I18N){
+        var cur = I18N.get();
+        I18N.set(cur === 'th' ? 'en' : 'th');
+    }
+}
+</script>
 </body>
 </html>
