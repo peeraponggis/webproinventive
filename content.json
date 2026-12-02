@@ -1,6 +1,6 @@
 {
   "_version": "1.0.0",
-  "_updated": "2026-11-27",
+  "_updated": "2026-12-02",
   "nav": {
     "menus": [
       {
@@ -303,7 +303,7 @@
         "th": "ซอฟต์แวร์ออกแบบและบริหารระบบ Solar PV ครบวงจร",
         "en": "Complete Solar PV design & management software"
       },
-      "href": "https://aisolar.dev/index.html",
+      "href": "https://aisolar.dev/trial/",
       "linkText": {
         "th": "ทดลองใช้ →",
         "en": "Try it →"
