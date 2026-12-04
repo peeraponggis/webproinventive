@@ -823,7 +823,13 @@
             "desc": {
               "th": "ผสานเทคโนโลยี IoT, AI และ Big Data เข้ากับระบบพลังงาน เพื่อการบริหารจัดการที่ฉลาดขึ้น และวิเคราะห์ประสิทธิภาพแบบเรียลไทม์ เชี่ยวชาญการออกแบบระบบเชิงพาณิชย์และอุตสาหกรรม ระบบจัดเก็บพลังงาน และการลดค่าความต้องการไฟฟ้าสูงสุด เพื่อพลังงานที่ต่อเนื่องและมีเสถียรภาพ",
               "en": "IoT, AI and Big Data woven into the energy system for smarter management and real-time performance analysis. Specialists in Commercial & Industrial system design, Energy Storage Systems, and peak shaving to reduce demand charges — for stable, continuous power."
-            }
+            },
+            "href": "",
+            "linkLabel": {
+              "th": "ดูรายละเอียด →",
+              "en": "Learn more →"
+            },
+            "linkVisible": false
           },
           {
             "id": "a2",
@@ -834,7 +840,13 @@
             "desc": {
               "th": "กว่า 10 ปี ของการเป็นวิทยากรและพัฒนาหลักสูตรการอบรมทั้งภาครัฐและเอกชน\nจากพื้นฐานระบบพลังงานแสงอาทิตย์ ถึง aiSolar โปรแกรมออกแบบระบบโซล่าร์เซลล์ครบวงจร พร้อม local model ทำหน้าที่เป็นผู้ช่วย AI ในการใช้งานโปรแกรม",
               "en": "Over 10 years of experience as a trainer and curriculum developer for both government and private sector training programs,\nranging from solar energy system fundamentals to aiSolar, a comprehensive solar system design software equipped with a local model acting as an AI assistant for software operation."
-            }
+            },
+            "href": "course.html",
+            "linkLabel": {
+              "th": "ดูหลักสูตรอบรม →",
+              "en": "View courses →"
+            },
+            "linkVisible": true
           },
           {
             "id": "a3",
@@ -845,7 +857,13 @@
             "desc": {
               "th": "ดำเนินธุรกิจตามหลัก ESG อย่างรอบด้าน พร้อมฝึกอบรมและพัฒนาศักยภาพบุคลากรทุกระดับ สู่ยุคพลังงานสะอาดที่เปลี่ยนแปลงอย่างรวดเร็ว",
               "en": "We operate on ESG principles and invest in training and capacity building at every level, preparing people for a fast-moving clean energy era."
-            }
+            },
+            "href": "esg.html",
+            "linkLabel": {
+              "th": "ดูกิจกรรม ESG →",
+              "en": "See our ESG work →"
+            },
+            "linkVisible": true
           }
         ]
       },
@@ -1361,6 +1379,126 @@
         "en": "Legacy homepage (not linked from other pages) — most content uses i18n.js, not CMS"
       },
       "file": "index2.html"
+    },
+    "course": {
+      "hero": {
+        "title": {
+          "th": "หลักสูตรการอบรม",
+          "en": "Training Courses"
+        },
+        "sub": {
+          "th": "หลักสูตรอบรมระบบโซลาร์เซลล์ ตั้งแต่พื้นฐานจนถึงการออกแบบด้วย ASC Studio — โดยวิทยากรประสบการณ์กว่า 10 ปี",
+          "en": "Solar PV training from fundamentals to full system design with ASC Studio — by trainers with 10+ years of experience"
+        }
+      },
+      "cards": [
+        {
+          "id": "course-basic",
+          "title": {
+            "th": "พื้นฐานระบบโซลาร์เซลล์",
+            "en": "Solar PV Fundamentals"
+          },
+          "days": 1,
+          "detail": {
+            "th": "หลักการทำงานของแผงโซลาร์เซลล์ อินเวอร์เตอร์ และอุปกรณ์ป้องกัน\nการอ่านแบบและข้อกำหนดของการไฟฟ้า (กฟภ./กฟน.)\nเหมาะสำหรับผู้เริ่มต้นและทีมขาย",
+            "en": "How PV modules, inverters and protection devices work\nReading drawings and PEA/MEA requirements\nFor beginners and sales teams"
+          },
+          "image": "img/pi-robot-desk.jpg",
+          "theme": "orange"
+        },
+        {
+          "id": "course-design",
+          "title": {
+            "th": "ออกแบบระบบด้วย ASC Studio",
+            "en": "System Design with ASC Studio"
+          },
+          "days": 2,
+          "detail": {
+            "th": "ออกแบบระบบโซลาร์เซลล์บนหลังคาจริงด้วย ASC Studio\nคำนวณสตริง แรงดัน สายไฟ และ BOQ อัตโนมัติ\nส่งออกแบบ PDF/DXF สำหรับยื่นการไฟฟ้า",
+            "en": "Design real rooftop PV systems with ASC Studio\nAutomatic string, voltage, cable and BOQ calculation\nExport PDF/DXF for utility submission"
+          },
+          "image": "img/pi-robot-walk.jpg",
+          "theme": "blue"
+        },
+        {
+          "id": "course-grid",
+          "title": {
+            "th": "การขนานระบบกับการไฟฟ้า",
+            "en": "Grid Interconnection (PEA/MEA)"
+          },
+          "days": 1,
+          "detail": {
+            "th": "ขั้นตอนยื่นขอขนานระบบแรงต่ำและแรงสูง\nมาตรฐาน วสท. และข้อกำหนดการไฟฟ้า\nกรณีศึกษาจากงานจริง",
+            "en": "LV and HV interconnection application steps\nEIT standards and utility requirements\nReal project case studies"
+          },
+          "image": "",
+          "theme": "green"
+        }
+      ],
+      "note": {
+        "th": "จัดอบรมทั้งแบบ In-house และออนไลน์ · สอบถามตารางอบรมและราคาได้ที่ทีมงาน",
+        "en": "Available in-house and online · Contact us for schedules and pricing"
+      }
+    },
+    "esg": {
+      "hero": {
+        "title": {
+          "th": "ESG และการพัฒนาบุคลากร",
+          "en": "ESG & People Development"
+        },
+        "sub": {
+          "th": "ดำเนินธุรกิจตามหลัก ESG อย่างรอบด้าน พร้อมพัฒนาศักยภาพบุคลากรสู่ยุคพลังงานสะอาด",
+          "en": "Running our business on ESG principles while building people for the clean-energy era"
+        }
+      },
+      "cards": [
+        {
+          "id": "esg-policy",
+          "title": {
+            "th": "นโยบาย ESG ของบริษัท",
+            "en": "Our ESG Policy"
+          },
+          "image": "img/pi-gold-logo-lg.jpg",
+          "href": "",
+          "linkLabel": {
+            "th": "",
+            "en": ""
+          },
+          "theme": "green"
+        },
+        {
+          "id": "esg-training",
+          "title": {
+            "th": "พัฒนาบุคลากรด้วยหลักสูตรอบรม",
+            "en": "People Development via Training"
+          },
+          "image": "img/pi-robot-desk.jpg",
+          "href": "course.html",
+          "linkLabel": {
+            "th": "ดูหลักสูตรอบรม →",
+            "en": "View courses →"
+          },
+          "theme": "orange"
+        },
+        {
+          "id": "esg-community",
+          "title": {
+            "th": "กิจกรรมเพื่อสังคมและชุมชน",
+            "en": "Community Activities"
+          },
+          "image": "",
+          "href": "https://www.facebook.com/profile.php?id=61572188957133",
+          "linkLabel": {
+            "th": "ติดตามใน Facebook →",
+            "en": "Follow on Facebook →"
+          },
+          "theme": "teal"
+        }
+      ],
+      "note": {
+        "th": "",
+        "en": ""
+      }
     }
   }
 }

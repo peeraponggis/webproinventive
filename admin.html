@@ -129,6 +129,18 @@ body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 
 .btn.delete { color: var(--text3); font-size: 14px; padding: 4px 6px; }
 .btn.delete:hover { color: var(--danger); background: var(--danger-bg); }
 
+/* Card pages: theme picker + image field */
+.theme-pick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 0; }
+.theme-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); cursor: pointer; padding: 0; flex-shrink: 0; transition: transform .15s; }
+.theme-dot:hover { transform: scale(1.15); }
+.theme-dot.on { box-shadow: 0 0 0 2px var(--text); }
+.theme-name { font-size: 12px; color: var(--text2); margin-left: 4px; }
+.img-field { display: flex; gap: 12px; align-items: flex-start; }
+.img-thumb { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; background: var(--bg); }
+.img-thumb.empty { display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text3); }
+.img-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.card-thumb { width: 48px; height: 34px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; }
+
 /* Info box */
 .info-box { background: var(--accent-bg); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 12px 16px; font-size: 13px; color: var(--accent-text); margin-bottom: 16px; }
 .warn-box { background: var(--warn-bg); border: 1px solid #fde68a; border-radius: var(--radius); padding: 12px 16px; font-size: 13px; color: #92400e; margin-bottom: 16px; }
@@ -181,6 +193,12 @@ body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 
         </button>
         <button data-section="page-packages" onclick="showSection('page-packages')">
           <span class="icon">💰</span> Packages
+        </button>
+        <button data-section="page-course" onclick="showSection('page-course')">
+          <span class="icon">🎓</span> หลักสูตรอบรม
+        </button>
+        <button data-section="page-esg" onclick="showSection('page-esg')">
+          <span class="icon">🌱</span> ESG
         </button>
         <button data-section="page-pitasks" onclick="showSection('page-pitasks')">
           <span class="icon">🗒️</span> Pi Tasks
@@ -279,6 +297,8 @@ function showSection(id){
     'page-ascs': renderPageAscs,
     'page-platform': renderPagePlatform,
     'page-packages': renderPagePackages,
+    'page-course': renderPageCourse,
+    'page-esg': renderPageEsg,
     'page-pitasks': renderPagePiTasks,
     'page-index2': renderPageIndex2,
     'nav': renderNav,
@@ -304,6 +324,8 @@ function renderOverview(el){
     {icon:'☀️', title:'Solar PV Design (ascs)', desc:'Hero, 3 Cards: Demo, Package, ASC Studio', file:'ascs.html', section:'page-ascs'},
     {icon:'⚡', title:'Energy Platform', desc:'Hero, 3 Cards: PVCAL, Site Survey, SolarMatch', file:'platform.html', section:'page-platform'},
     {icon:'💰', title:'Packages (ASC Studio)', desc:'4 แพ็คเกจ: ทดลอง, Training, Starter, Pro', file:'packages.html', section:'page-packages'},
+    {icon:'🎓', title:'หลักสูตรอบรม (course)', desc:'การ์ดหลักสูตร: ชื่อ, จำนวนวัน, รายละเอียด, รูป, ธีมสี — เพิ่ม/ลบได้', file:'course.html', section:'page-course'},
+    {icon:'🌱', title:'ESG (esg)', desc:'การ์ด ESG: หัวข้อ, รูป, ลิงก์, ธีมสี — เพิ่ม/ลบได้', file:'esg.html', section:'page-esg'},
     {icon:'🗒️', title:'Pi Tasks', desc:'Kanban board (JS-driven, ไม่จัดการผ่าน CMS)', file:'pi_tasks/index.html', section:'page-pitasks'},
     {icon:'📄', title:'หน้าแรก (เก่า)', desc:'Legacy homepage — ไม่มีลิงก์จากหน้าอื่น', file:'index2.html', section:'page-index2'}
   ];
@@ -442,8 +464,17 @@ function renderPageIndex(el){
             '<div class="field"><label>คำอธิบาย (ไทย)</label><textarea onchange="setVal(\'pages.index.about.cards[' + i + '].desc.th\',this.value)">' + esc(c.desc ? c.desc.th : '') + '</textarea></div>' +
             '<div class="field"><label>คำอธิบาย (อังกฤษ)</label><textarea onchange="setVal(\'pages.index.about.cards[' + i + '].desc.en\',this.value)">' + esc(c.desc ? c.desc.en : '') + '</textarea></div>' +
           '</div>' +
+          '<div class="row">' +
+            '<div class="field"><label>ลิงก์ไปหน้าย่อย (href)</label><input class="url-input" list="aboutLinkPages" value="' + esc(c.href || '') + '" placeholder="course.html / esg.html / URL" onchange="setVal(\'pages.index.about.cards[' + i + '].href\',this.value)"></div>' +
+            '<div class="field"><label>แสดงลิงก์</label><select onchange="setVal(\'pages.index.about.cards[' + i + '].linkVisible\',this.value===\'true\');showSection(\'page-index\')">' +
+              '<option value="true"' + (c.linkVisible ? ' selected' : '') + '>แสดง</option>' +
+              '<option value="false"' + (!c.linkVisible ? ' selected' : '') + '>ซ่อน</option>' +
+            '</select></div>' +
+          '</div>' +
+          thEnRow('pages.index.about.cards[' + i + '].linkLabel', 'ข้อความลิงก์', c.linkLabel || {}) +
         '</div></div>';
       });
+      h += '<datalist id="aboutLinkPages"><option value="course.html"><option value="esg.html"><option value="ascs.html"><option value="platform.html"><option value="product.html"><option value="demo.html"><option value="packages.html"></datalist>';
     }
   }
 
@@ -786,6 +817,221 @@ function renderPagePackages(el){
   h += thEnRow('pages.packages.note', 'หมายเหตุ', pg.note || {});
   h += '</div>';
 
+  el.innerHTML = h;
+}
+
+/* ══════════════════════════════════════════════════
+   CARD PAGES — course.html / esg.html (เพิ่ม/ลบ/เลื่อน/ธีมสี/รูป)
+   ══════════════════════════════════════════════════ */
+var CARD_THEMES = [
+  {id:'orange', label:'ส้ม', color:'#f97316'},
+  {id:'amber', label:'เหลืองทอง', color:'#f59e0b'},
+  {id:'blue', label:'น้ำเงิน', color:'#2563eb'},
+  {id:'green', label:'เขียว', color:'#16a34a'},
+  {id:'teal', label:'เขียวน้ำทะเล', color:'#0d9488'},
+  {id:'purple', label:'ม่วง', color:'#7c3aed'},
+  {id:'rose', label:'ชมพูแดง', color:'#e11d48'},
+  {id:'slate', label:'เทาเข้ม', color:'#334155'}
+];
+function themeColor(id){
+  for(var i = 0; i < CARD_THEMES.length; i++) if(CARD_THEMES[i].id === id) return CARD_THEMES[i].color;
+  return CARD_THEMES[0].color;
+}
+function themeSelect(path, cur, section){
+  cur = cur || 'orange';
+  var h = '<div class="field"><label>ธีมสีการ์ด</label><div class="theme-pick">';
+  CARD_THEMES.forEach(function(t){
+    h += '<button type="button" class="theme-dot' + (t.id === cur ? ' on' : '') + '" style="background:' + t.color + '" title="' + esc(t.label) + '" onclick="setVal(\'' + path + '\',\'' + t.id + '\');showSection(\'' + section + '\')"></button>';
+  });
+  h += '<span class="theme-name">' + esc((CARD_THEMES.filter(function(t){ return t.id === cur; })[0] || CARD_THEMES[0]).label) + '</span></div></div>';
+  return h;
+}
+function imageField(path, cur, section){
+  cur = cur || '';
+  return '<div class="field"><label>รูปภาพ</label><div class="img-field">' +
+    (cur ? '<img class="img-thumb" src="' + esc(cur) + '" onerror="this.outerHTML=\'<div class=&quot;img-thumb empty&quot;>ไม่พบรูป</div>\'">' : '<div class="img-thumb empty">ไม่มีรูป</div>') +
+    '<div style="flex:1;min-width:0">' +
+      '<input class="url-input" value="' + esc(cur) + '" placeholder="img/cms/xxx.jpg หรือ URL รูป" onchange="setVal(\'' + path + '\',this.value);showSection(\'' + section + '\')">' +
+      '<div class="img-actions">' +
+        '<label class="btn sm">📁 เลือกรูปจากเครื่อง<input type="file" accept="image/*" hidden onchange="uploadCardImage(this,\'' + path + '\',\'' + section + '\')"></label>' +
+        (cur ? '<button class="btn sm danger" onclick="setVal(\'' + path + '\',\'\');showSection(\'' + section + '\')">ลบรูป</button>' : '') +
+      '</div>' +
+      '<div class="note" style="color:var(--text3)">ย่อให้กว้างไม่เกิน 800px เป็น JPEG อัตโนมัติ (ปกติ 50–150 KB) · เก็บที่ img/cms/</div>' +
+    '</div></div></div>';
+}
+function resizeImageFile(file, maxW, cb){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var scale = Math.min(1, maxW / img.width);
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(img.width * scale);
+      cv.height = Math.round(img.height * scale);
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      cb(cv.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = function(){ toast('อ่านไฟล์รูปไม่ได้', 'error'); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function uploadCardImage(input, path, section){
+  var file = input.files && input.files[0];
+  if(!file) return;
+  resizeImageFile(file, 800, function(dataUrl){
+    var base64 = dataUrl.split(',')[1];
+    var stem = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9ก-๙]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'image';
+    var name = 'img/cms/' + Date.now().toString(36) + '-' + stem + '.jpg';
+    toast('⏳ กำลังอัปโหลดรูป (' + Math.round(base64.length * 0.75 / 1024) + ' KB)...', 'success');
+    var p = isLocal()
+      ? fetch('/api/upload', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({path:name, base64:base64})})
+          .then(function(r){ return r.json(); }).then(function(d){ if(!d.ok) throw new Error(d.message); })
+      : ghApi('contents/' + name, {method:'PUT', body:JSON.stringify({message:'อัปโหลดรูป ' + name + ' โดย ลุงพี', content:base64, branch:GH_BRANCH})});
+    p.then(function(){
+      setVal(path, name);
+      showSection(section);
+      toast('อัปโหลดรูปแล้ว: ' + name + ' — กดบันทึก/เผยแพร่เพื่อให้มีผล', 'success');
+    }).catch(function(e){
+      if(e.message === 'NO_TOKEN'){ promptToken(); toast('กรุณาใส่ GitHub Token ก่อนอัปโหลดรูป', 'error'); }
+      else toast('อัปโหลดรูปไม่สำเร็จ: ' + e.message, 'error');
+    });
+  });
+}
+function cardListControls(path, i, len, section){
+  return '<button class="btn sm" title="เลื่อนขึ้น"' + (i === 0 ? ' disabled' : '') + ' onclick="moveCard(\'' + path + '\',' + i + ',-1,\'' + section + '\')">↑</button>' +
+    '<button class="btn sm" title="เลื่อนลง"' + (i === len - 1 ? ' disabled' : '') + ' onclick="moveCard(\'' + path + '\',' + i + ',1,\'' + section + '\')">↓</button>' +
+    '<button class="btn delete" title="ลบการ์ด" onclick="deleteCard(\'' + path + '\',' + i + ',\'' + section + '\')">🗑</button>';
+}
+function moveCard(path, i, d, section){
+  var arr = getByPath(DATA, path); var j = i + d;
+  if(!arr || j < 0 || j >= arr.length) return;
+  var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  markChanged(); showSection(section);
+}
+function deleteCard(path, i, section){
+  var arr = getByPath(DATA, path);
+  var name = arr[i] && arr[i].title ? (arr[i].title.th || arr[i].title.en) : '';
+  if(!confirm('ลบการ์ด "' + name + '" ?\n(มีผลเมื่อกดบันทึก/เผยแพร่)')) return;
+  arr.splice(i, 1);
+  markChanged(); showSection(section);
+  toast('ลบการ์ด "' + name + '" แล้ว — กดบันทึกเพื่อยืนยัน', 'success');
+}
+function ensureCardPage(key, heroTh, heroEn){
+  if(!DATA.pages) DATA.pages = {};
+  if(!DATA.pages[key]) DATA.pages[key] = {hero:{title:{th:heroTh, en:heroEn}, sub:{th:'', en:''}}, cards:[], note:{th:'', en:''}};
+  if(!Array.isArray(DATA.pages[key].cards)) DATA.pages[key].cards = [];
+  return DATA.pages[key];
+}
+function openLastCard(){
+  setTimeout(function(){
+    var cards = document.querySelectorAll('#main-content .card.list-card');
+    var last = cards[cards.length - 1];
+    if(last){
+      last.scrollIntoView({behavior:'smooth', block:'center'});
+      var btn = last.querySelector('.btn.sm.edit');
+      if(btn) btn.click();
+    }
+  }, 100);
+}
+function addCourseCard(){
+  var pg = ensureCardPage('course', 'หลักสูตรการอบรม', 'Training Courses');
+  pg.cards.push({id:genId('course'), title:{th:'หลักสูตรใหม่', en:'New course'}, days:1, detail:{th:'', en:''}, image:'', theme:'orange'});
+  markChanged(); showSection('page-course'); openLastCard();
+  toast('เพิ่มหลักสูตรใหม่แล้ว — กรอกรายละเอียดแล้วกดบันทึก', 'success');
+}
+function addEsgCard(){
+  var pg = ensureCardPage('esg', 'ESG และการพัฒนาบุคลากร', 'ESG & People Development');
+  pg.cards.push({id:genId('esg'), title:{th:'หัวข้อใหม่', en:'New item'}, image:'', href:'', linkLabel:{th:'ดูรายละเอียด →', en:'Learn more →'}, theme:'green'});
+  markChanged(); showSection('page-esg'); openLastCard();
+  toast('เพิ่มการ์ด ESG ใหม่แล้ว — กรอกรายละเอียดแล้วกดบันทึก', 'success');
+}
+function cardHead(c, i, len, path, section, meta){
+  var thumb = c.image ? '<img class="card-thumb" src="' + esc(c.image) + '" onerror="this.style.display=\'none\'">' : '';
+  return '<div class="card-head">' +
+    '<span class="theme-dot on" style="background:' + themeColor(c.theme) + ';cursor:default"></span>' + thumb +
+    '<div style="flex:1;min-width:0"><div class="card-title">' + esc(c.title ? (c.title.th || c.title.en) : '') + '</div>' +
+    '<div class="card-desc">' + esc(meta) + '</div></div>' +
+    cardListControls(path, i, len, section) +
+    '<button class="btn sm edit" onclick="toggleEditor(this)">แก้ไข</button>' +
+  '</div>';
+}
+
+/* ── หลักสูตรอบรม (course.html) ── */
+function renderPageCourse(el){
+  var pg = DATA.pages && DATA.pages.course ? DATA.pages.course : {};
+  var cards = pg.cards || [];
+  var h = '<h1>🎓 หลักสูตรอบรม — course.html <a class="btn sm" href="course.html" target="_blank" style="margin-left:8px;font-weight:500">↗ เปิดหน้าเว็บ</a></h1>' +
+    '<p class="subtitle">การ์ดหลักสูตร: ชื่อ · จำนวนวัน · รายละเอียด · รูป · ธีมสี — เพิ่ม/ลบ/เลื่อนลำดับได้</p>';
+  h += '<div class="info-box">ลิงก์มาหน้านี้จากหน้าแรก › เกี่ยวกับเรา › การ์ด "หลักสูตรการอบรม" — เปิด/ปิดลิงก์ได้ที่ <a href="#" onclick="showSection(\'page-index\');return false">หน้าแรก</a></div>';
+
+  h += '<div class="sub-head">Hero Section</div><div class="card">';
+  h += thEnRow('pages.course.hero.title', 'Title', pg.hero && pg.hero.title ? pg.hero.title : {});
+  h += thEnRow('pages.course.hero.sub', 'Sub', pg.hero && pg.hero.sub ? pg.hero.sub : {});
+  h += '</div>';
+
+  h += '<div class="sub-head">หลักสูตร (' + cards.length + ')</div>';
+  h += '<button class="add-btn" onclick="addCourseCard()">+ เพิ่มหลักสูตร</button>';
+  cards.forEach(function(c, i){
+    var p = 'pages.course.cards[' + i + ']';
+    var meta = (c.days ? c.days + ' วัน' : 'ไม่ระบุวัน') + (c.image ? ' · มีรูป' : ' · ไม่มีรูป');
+    h += '<div class="card list-card">' + cardHead(c, i, cards.length, 'pages.course.cards', 'page-course', meta) +
+      '<div class="card-editor">' +
+        thEnRow(p + '.title', 'ชื่อหลักสูตร', c.title || {}) +
+        '<div class="row">' +
+          '<div class="field"><label>จำนวนวันอบรม</label><input type="number" min="0" step="0.5" value="' + esc(c.days != null ? c.days : '') + '" onchange="setVal(\'' + p + '.days\',this.value===\'\'?\'\':Number(this.value))"></div>' +
+          themeSelect(p + '.theme', c.theme, 'page-course') +
+        '</div>' +
+        '<div class="row">' +
+          '<div class="field"><label>รายละเอียด (ไทย) — ขึ้นบรรทัดใหม่ได้</label><textarea rows="5" onchange="ensurePath(\'' + p + '.detail\');setVal(\'' + p + '.detail.th\',this.value)">' + esc(c.detail ? c.detail.th : '') + '</textarea></div>' +
+          '<div class="field"><label>รายละเอียด (อังกฤษ)</label><textarea rows="5" onchange="ensurePath(\'' + p + '.detail\');setVal(\'' + p + '.detail.en\',this.value)">' + esc(c.detail ? c.detail.en : '') + '</textarea></div>' +
+        '</div>' +
+        imageField(p + '.image', c.image, 'page-course') +
+      '</div></div>';
+  });
+
+  h += '<div class="sub-head">หมายเหตุใต้การ์ด</div><div class="card">';
+  h += thEnRow('pages.course.note', 'หมายเหตุ', pg.note || {});
+  h += '</div>';
+  el.innerHTML = h;
+}
+
+/* ── ESG (esg.html) ── */
+function renderPageEsg(el){
+  var pg = DATA.pages && DATA.pages.esg ? DATA.pages.esg : {};
+  var cards = pg.cards || [];
+  var h = '<h1>🌱 ESG และการพัฒนาบุคลากร — esg.html <a class="btn sm" href="esg.html" target="_blank" style="margin-left:8px;font-weight:500">↗ เปิดหน้าเว็บ</a></h1>' +
+    '<p class="subtitle">การ์ด ESG: หัวข้อ · รูป · ลิงก์ไปหน้าอื่น · ธีมสี — เพิ่ม/ลบ/เลื่อนลำดับได้</p>';
+  h += '<div class="info-box">ลิงก์มาหน้านี้จากหน้าแรก › เกี่ยวกับเรา › การ์ด "ESG และการพัฒนาบุคลากร" — เปิด/ปิดลิงก์ได้ที่ <a href="#" onclick="showSection(\'page-index\');return false">หน้าแรก</a></div>';
+
+  h += '<div class="sub-head">Hero Section</div><div class="card">';
+  h += thEnRow('pages.esg.hero.title', 'Title', pg.hero && pg.hero.title ? pg.hero.title : {});
+  h += thEnRow('pages.esg.hero.sub', 'Sub', pg.hero && pg.hero.sub ? pg.hero.sub : {});
+  h += '</div>';
+
+  h += '<div class="sub-head">การ์ด ESG (' + cards.length + ')</div>';
+  h += '<button class="add-btn" onclick="addEsgCard()">+ เพิ่มการ์ด ESG</button>';
+  cards.forEach(function(c, i){
+    var p = 'pages.esg.cards[' + i + ']';
+    var meta = (c.href ? 'ลิงก์: ' + c.href : 'ไม่มีลิงก์') + (c.image ? ' · มีรูป' : ' · ไม่มีรูป');
+    h += '<div class="card list-card">' + cardHead(c, i, cards.length, 'pages.esg.cards', 'page-esg', meta) +
+      '<div class="card-editor">' +
+        thEnRow(p + '.title', 'หัวข้อ', c.title || {}) +
+        '<div class="row">' +
+          '<div class="field"><label>ลิงก์ไปหน้าอื่น (href) — เว้นว่าง = ไม่มีลิงก์</label><input class="url-input" list="esgLinkPages" value="' + esc(c.href || '') + '" placeholder="course.html หรือ https://..." onchange="setVal(\'' + p + '.href\',this.value);showSection(\'page-esg\')"></div>' +
+          themeSelect(p + '.theme', c.theme, 'page-esg') +
+        '</div>' +
+        thEnRow(p + '.linkLabel', 'ข้อความลิงก์', c.linkLabel || {}) +
+        imageField(p + '.image', c.image, 'page-esg') +
+      '</div></div>';
+  });
+  h += '<datalist id="esgLinkPages"><option value="course.html"><option value="ascs.html"><option value="platform.html"><option value="product.html"><option value="demo.html"><option value="packages.html"><option value="index.html"></datalist>';
+
+  h += '<div class="sub-head">หมายเหตุใต้การ์ด</div><div class="card">';
+  h += thEnRow('pages.esg.note', 'หมายเหตุ', pg.note || {});
+  h += '</div>';
   el.innerHTML = h;
 }
 

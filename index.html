@@ -63,8 +63,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261202001">
-    <link rel="stylesheet" href="pi-console.css?v=20261202001">
+    <link rel="stylesheet" href="style.css?v=20261205001">
+    <link rel="stylesheet" href="pi-console.css?v=20261205001">
 
     <!-- Warm Donut Theme -->
     <style>
@@ -125,6 +125,10 @@
     .wd-about-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(217,119,6,.1)}
     .wd-about-card h3{font-size:14px;font-weight:700;color:#c2410c;margin-bottom:8px}
     .wd-about-card p{font-size:13px;color:#78716c;line-height:1.6}
+    .wd-about-card{display:flex;flex-direction:column}
+    .wd-about-card p{flex:1}
+    .wd-about-link{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:#d97706;text-decoration:none;align-self:flex-start}
+    .wd-about-link:hover{color:#c2410c;text-decoration:underline}
 
     /* ── Links Section ── */
     .wd-links{padding:48px 24px;max-width:900px;margin:0 auto}
@@ -237,16 +241,16 @@
     }
     </style>
 
-    <script src="i18n.js?v=20261202001" defer></script>
-    <script src="content.js?v=20261202001" defer></script>
-    <script src="counter.js?v=20261202001" defer></script>
-    <script src="auth.js?v=20261202001" defer></script>
-    <script src="app.js?v=20261202001" defer></script>
-    <script src="thmap.js?v=20261202001" defer></script>
-    <script src="dashboard.js?v=20261202001" defer></script>
-    <script src="pi-console.js?v=20261202001" defer></script>
-    <script src="pi-brain.js?v=20261202001" defer></script>
-    <script src="okmd-bridge.js?v=20261202001" defer></script>
+    <script src="i18n.js?v=20261205001" defer></script>
+    <script src="content.js?v=20261205001" defer></script>
+    <script src="counter.js?v=20261205001" defer></script>
+    <script src="auth.js?v=20261205001" defer></script>
+    <script src="app.js?v=20261205001" defer></script>
+    <script src="thmap.js?v=20261205001" defer></script>
+    <script src="dashboard.js?v=20261205001" defer></script>
+    <script src="pi-console.js?v=20261205001" defer></script>
+    <script src="pi-brain.js?v=20261205001" defer></script>
+    <script src="okmd-bridge.js?v=20261205001" defer></script>
     <script src="config/okmd-config.js" defer></script>
 </head>
 <body data-i18n-title="meta.title" data-i18n-desc="meta.desc">
@@ -591,14 +595,17 @@
                 <div class="wd-about-card">
                     <h3 data-cms="pages.index.about.cards#a1.title" data-i18n="a1.t">Smart Energy Management</h3>
                     <p data-cms="pages.index.about.cards#a1.desc" data-i18n="a1.d">ผสานเทคโนโลยี IoT, AI และ Big Data เข้ากับระบบพลังงาน เพื่อการบริหารจัดการที่ฉลาดขึ้น และวิเคราะห์ประสิทธิภาพแบบเรียลไทม์</p>
+                    <a class="wd-about-link" href="#" style="display:none" data-cms="pages.index.about.cards#a1.linkLabel" data-cms-attr="href:pages.index.about.cards#a1.href" data-cms-show="pages.index.about.cards#a1.linkVisible">ดูรายละเอียด →</a>
                 </div>
                 <div class="wd-about-card">
                     <h3 data-cms="pages.index.about.cards#a2.title" data-i18n="a2.t">C&amp;I · ESS · Peak Shaving</h3>
                     <p data-cms="pages.index.about.cards#a2.desc" data-i18n="a2.d">เชี่ยวชาญการออกแบบระบบเชิงพาณิชย์และอุตสาหกรรม ระบบจัดเก็บพลังงาน และการลดค่าความต้องการไฟฟ้าสูงสุด เพื่อพลังงานที่ต่อเนื่องและมีเสถียรภาพ</p>
+                    <a class="wd-about-link" href="course.html" data-cms="pages.index.about.cards#a2.linkLabel" data-cms-attr="href:pages.index.about.cards#a2.href" data-cms-show="pages.index.about.cards#a2.linkVisible">ดูหลักสูตรอบรม →</a>
                 </div>
                 <div class="wd-about-card">
                     <h3 data-cms="pages.index.about.cards#a3.title" data-i18n="a3.t">ESG และการพัฒนาบุคลากร</h3>
                     <p data-cms="pages.index.about.cards#a3.desc" data-i18n="a3.d">ดำเนินธุรกิจตามหลัก ESG อย่างรอบด้าน พร้อมฝึกอบรมและพัฒนาศักยภาพบุคลากรทุกระดับ สู่ยุคพลังงานสะอาดที่เปลี่ยนแปลงอย่างรวดเร็ว</p>
+                    <a class="wd-about-link" href="esg.html" data-cms="pages.index.about.cards#a3.linkLabel" data-cms-attr="href:pages.index.about.cards#a3.href" data-cms-show="pages.index.about.cards#a3.linkVisible">ดูกิจกรรม ESG →</a>
                 </div>
             </div>
         </div>

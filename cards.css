@@ -1,0 +1,29 @@
+/* PROINVENTIVE — การ์ดหน้าย่อยที่จัดการผ่าน Admin CMS (course.html, esg.html)
+   ธีมสี: .theme-<name> กำหนดตัวแปร --c1/--c2 (ไล่สี) --ct (สีหัวข้อ) --cb (สีขอบ) */
+.theme-orange{--c1:#f97316;--c2:#fb923c;--ct:#c2410c;--cb:#fed7aa}
+.theme-amber{--c1:#f59e0b;--c2:#fbbf24;--ct:#b45309;--cb:#fde68a}
+.theme-blue{--c1:#2563eb;--c2:#60a5fa;--ct:#1d4ed8;--cb:#bfdbfe}
+.theme-green{--c1:#16a34a;--c2:#4ade80;--ct:#15803d;--cb:#bbf7d0}
+.theme-teal{--c1:#0d9488;--c2:#2dd4bf;--ct:#0f766e;--cb:#99f6e4}
+.theme-purple{--c1:#7c3aed;--c2:#a855f7;--ct:#6d28d9;--cb:#ddd6fe}
+.theme-rose{--c1:#e11d48;--c2:#fb7185;--ct:#be123c;--cb:#fecdd3}
+.theme-slate{--c1:#334155;--c2:#64748b;--ct:#1e293b;--cb:#cbd5e1}
+
+.pi-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1040px;margin:0 auto;padding:48px 24px 32px}
+.pi-cards-empty{grid-column:1/-1;text-align:center;color:#a8a29e;padding:40px 0;font-size:14px}
+.pi-card{--c1:#f97316;--c2:#fb923c;--ct:#c2410c;--cb:#fed7aa;background:#fff;border-radius:20px;overflow:hidden;border:2px solid var(--cb);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;position:relative}
+.pi-card::before{content:'';display:block;height:6px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.pi-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.pi-card-img{height:170px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.pi-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pi-card-ph{font-size:56px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+.pi-card-body{padding:20px 24px 22px;flex:1;display:flex;flex-direction:column;gap:8px}
+.pi-card-body h3{font-size:18px;font-weight:700;color:var(--ct);line-height:1.35}
+.pi-days{align-self:flex-start;font-size:12px;font-weight:700;color:var(--ct);background:color-mix(in srgb,var(--cb) 55%,#fff);border:1px solid var(--cb);border-radius:999px;padding:3px 10px}
+.pi-card-detail{font-size:13px;color:#78716c;line-height:1.7;white-space:pre-line;flex:1}
+.pi-card-link{font-size:13px;font-weight:700;color:var(--ct);margin-top:auto}
+a.pi-card:hover .pi-card-link{text-decoration:underline}
+.pi-note{text-align:center;padding:0 24px 56px;font-size:13px;color:#78716c;max-width:640px;margin:0 auto}
+.pi-note:empty{display:none}
+
+@media(max-width:600px){.pi-cards{grid-template-columns:1fr;padding:32px 20px 24px}}
