@@ -1,6 +1,6 @@
 {
   "_version": "1.0.0",
-  "_updated": "2026-12-04",
+  "_updated": "2026-12-05",
   "nav": {
     "menus": [
       {
@@ -697,7 +697,7 @@
     }
   ],
   "contact": {
-    "phone": "080-028-2399",
+    "phone": "098 899 0945",
     "email": "peerapong@proinventive.co.th",
     "address": {
       "th": "59/6 หมู่ 7 ต.ไทรน้อย อ.ไทรน้อย จ.นนทบุรี 11150",
@@ -1395,7 +1395,7 @@
         {
           "id": "course-basic",
           "title": {
-            "th": "พื้นฐานระบบโซลาร์เซลล์",
+            "th": "พื้นฐานระบบโซลาร์เซลล์ (รอปรับปรุง)",
             "en": "Solar PV Fundamentals"
           },
           "days": 1,
@@ -1409,7 +1409,7 @@
         {
           "id": "course-design",
           "title": {
-            "th": "ออกแบบระบบด้วย ASC Studio",
+            "th": "ออกแบบระบบด้วย ASC Studio (รอปรับปรุง)",
             "en": "System Design with ASC Studio"
           },
           "days": 2,
@@ -1423,7 +1423,7 @@
         {
           "id": "course-grid",
           "title": {
-            "th": "การขนานระบบกับการไฟฟ้า",
+            "th": "การขนานระบบกับการไฟฟ้า (รอปรับปรุง)",
             "en": "Grid Interconnection (PEA/MEA)"
           },
           "days": 1,
@@ -1432,7 +1432,64 @@
             "en": "LV and HV interconnection application steps\nEIT standards and utility requirements\nReal project case studies"
           },
           "image": "",
-          "theme": "green"
+          "theme": "slate"
+        },
+        {
+          "id": "course-mx9o0n8h",
+          "title": {
+            "th": "แบบฝึกหัด 8 ข้อ (zip files)",
+            "en": "8 Exercise (zip files)"
+          },
+          "days": 1,
+          "detail": {
+            "th": "แบบฝึกหัด Workshop-01 · การออกแบบระบบโซลาร์เซลล์ (2 ทาง / ชุมชนเรียนรู้)\nกรอกค่า → ระบบตรวจให้ทันที · 💡 ช่วยเหลือ = ค้นคลังความรู้ + ตารางอ้างอิง + ถามชุมชน",
+            "en": "Workshop-01 Exercise · Solar PV System Design (2-Way / Community Learning)\nFill in values → Instant system verification · 💡 Help = Knowledge Base + Reference Tables + Community Q&A"
+          },
+          "image": "",
+          "theme": "green",
+          "href": "https://drive.google.com/drive/folders/1MnsNPN3vKD_0BQl9_l3Jy_BByIgYkOUV",
+          "linkLabel": {
+            "th": "แบบฝึกหัด 8 ข้อ",
+            "en": "8 Exercise"
+          }
+        },
+        {
+          "id": "course-mx9o3ip8",
+          "title": {
+            "th": "แบบทดสอบ 20 ข้อ",
+            "en": "20-Question Test"
+          },
+          "days": 1,
+          "detail": {
+            "th": "แบบทดสอบ 20 ข้อ พารามิเตอร์ ในระบบโซล่าร์เซลล์\nแบบทดสอบ เรื่อง พารามิเตอร์ของอุปกรณ์ทั้ง 4 ชนิด (PV Module, Battery ESS, Inverter, Optimizer) กับมาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย พ.ศ. 2564 (วสท. 022001-22) และมาตรฐานระบบการผลิตไฟฟ้าจากพลังงานแสงอาทิตย์ที่ติดตั้งบนหลังคา และระบบกักเก็บแบตเตอรี่ ปี 2568 ",
+            "en": "20-Question Quiz: Parameters in Solar PV Systems\n\nQuiz on Parameters of the 4 Equipment Types (PV Module, Battery ESS, Inverter, Optimizer) in Conjunction with the Electrical Installation Standard for Thailand B.E. 2564 (EIT 022001-22) and the Standard for Solar Rooftop Electricity Generation Systems and Battery Energy Storage Systems B.E. 2568"
+          },
+          "image": "",
+          "theme": "amber",
+          "href": "https://docs.google.com/forms/d/18tzUG2mDI1IXFeyyucUqVLAqrWPj9vFAqAHHBUBRFUY/preview",
+          "linkLabel": {
+            "th": "แบบทดสอบ 20 ข้อ",
+            "en": "20-Question Test"
+          }
+        },
+        {
+          "id": "course-mx9o9w45",
+          "title": {
+            "th": "แบบทดสอบ 30 ข้อ",
+            "en": "30-Question Quiz"
+          },
+          "days": 1,
+          "detail": {
+            "th": "แบบทดสอบ 30 ข้อ: มาตรฐานระบบผลิตไฟฟ้าพลังงานแสงอาทิตย์บนหลังคา และระบบกักเก็บแบตเตอรี่ ปี 2568 (วสท. 022013-25)",
+            "en": "30-Question Quiz: Solar Rooftop PV System and Battery Energy Storage System Standard 2025 (EIT 022013-25)"
+          },
+          "image": "",
+          "theme": "rose",
+          "linkLabel": {
+            "th": "แบบทดสอบ 30 ข้อ",
+            "en": "30-Question Quiz"
+          },
+          "href": "https://docs.google.com/forms/d/e/1FAIpQLSeDSLwfzWnIbDZDMAEwHxUktKp1M-GcaR8_xb2_H2ufetp8Pw/viewform"
         }
       ],
       "note": {
