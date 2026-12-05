@@ -40,6 +40,11 @@
             if (kind === "course") {
                 if (c.days) body += '<span class="pi-days">⏱ ' + esc(String(c.days)) + " " + (lang() === "th" ? "วัน" : (Number(c.days) === 1 ? "day" : "days")) + "</span>";
                 if (t(c.detail)) body += '<p class="pi-card-detail">' + esc(t(c.detail)) + "</p>";
+                if (c.href) {
+                    var dl = /\.(zip|rar|pdf|7z)(\?|$)/i.test(c.href);
+                    body += '<a class="pi-card-btn" href="' + esc(c.href) + '"' + (dl ? " download" : (/^https?:/i.test(c.href) ? ' target="_blank" rel="noopener"' : "")) + ">" +
+                        esc(t(c.linkLabel) || (lang() === "th" ? (dl ? "ดาวน์โหลดแบบฝึกหัด ↓" : "ดูรายละเอียด →") : (dl ? "Download exercise ↓" : "Learn more →"))) + "</a>";
+                }
             } else if (c.href) {
                 body += '<span class="pi-card-link">' + esc(t(c.linkLabel) || (lang() === "th" ? "ดูรายละเอียด →" : "Learn more →")) + "</span>";
             }

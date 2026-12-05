@@ -989,8 +989,11 @@ function renderPageCourse(el){
           '<div class="field"><label>รายละเอียด (อังกฤษ)</label><textarea rows="5" onchange="ensurePath(\'' + p + '.detail\');setVal(\'' + p + '.detail.en\',this.value)">' + esc(c.detail ? c.detail.en : '') + '</textarea></div>' +
         '</div>' +
         imageField(p + '.image', c.image, 'page-course') +
+        '<div class="field"><label>ลิงก์ปุ่มใต้การ์ด (href) — เว้นว่าง = ไม่มีปุ่ม · ไฟล์ .zip จะเป็นปุ่มดาวน์โหลด</label><input class="url-input" list="courseLinks" value="' + esc(c.href || '') + '" placeholder="https://... หรือ packages.html" onchange="setVal(\'' + p + '.href\',this.value);showSection(\'page-course\')"></div>' +
+        thEnRow(p + '.linkLabel', 'ข้อความปุ่ม', c.linkLabel || {}) +
       '</div></div>';
   });
+  h += '<datalist id="courseLinks"><option value="packages.html"><option value="ascs.html"><option value="demo.html"></datalist>';
 
   h += '<div class="sub-head">หมายเหตุใต้การ์ด</div><div class="card">';
   h += thEnRow('pages.course.note', 'หมายเหตุ', pg.note || {});

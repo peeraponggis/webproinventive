@@ -22,6 +22,8 @@
 .pi-days{align-self:flex-start;font-size:12px;font-weight:700;color:var(--ct);background:color-mix(in srgb,var(--cb) 55%,#fff);border:1px solid var(--cb);border-radius:999px;padding:3px 10px}
 .pi-card-detail{font-size:13px;color:#78716c;line-height:1.7;white-space:pre-line;flex:1}
 .pi-card-link{font-size:13px;font-weight:700;color:var(--ct);margin-top:auto}
+.pi-card-btn{display:block;text-align:center;margin-top:12px;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));text-decoration:none;transition:opacity .2s,transform .2s}
+.pi-card-btn:hover{opacity:.9;transform:scale(1.02)}
 a.pi-card:hover .pi-card-link{text-decoration:underline}
 .pi-note{text-align:center;padding:0 24px 56px;font-size:13px;color:#78716c;max-width:640px;margin:0 auto}
 .pi-note:empty{display:none}
