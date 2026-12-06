@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261206001">
-    <link rel="stylesheet" href="pi-console.css?v=20261206001">
+    <link rel="stylesheet" href="style.css?v=20261206002">
+    <link rel="stylesheet" href="pi-console.css?v=20261206002">
     <style>
     body{background:#fffbf5}
     .sub-hero{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;padding:100px 24px 48px;text-align:center}
@@ -29,6 +29,7 @@
     .sub-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(37,99,235,.15)}
     .sub-card-img{height:180px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f0f4ff}
     .sub-card-img img{width:100%;height:100%;object-fit:cover}
+    .sub-card-img{position:relative}.sub-card-img img.cms-cover{position:absolute;inset:0;z-index:1}.sub-card-img img.cms-cover[hidden]{display:none}
     .sub-card-img.dark-bg{background:linear-gradient(135deg,#1e293b,#0f172a)}
     .sub-card-body{padding:20px 24px;flex:1;display:flex;flex-direction:column}
     .sub-card-body h3{font-size:18px;font-weight:700;color:#2563eb;margin-bottom:6px}
@@ -46,20 +47,20 @@
         .sub-cards{grid-template-columns:1fr}
     }
     </style>
-    <script src="i18n.js?v=20261206001" defer></script>
-    <script src="content.js?v=20261206001" defer></script>
-    <script src="counter.js?v=20261206001" defer></script>
-    <script src="auth.js?v=20261206001" defer></script>
-    <script src="app.js?v=20261206001" defer></script>
-    <script src="pi-console.js?v=20261206001" defer></script>
-    <script src="pi-brain.js?v=20261206001" defer></script>
+    <script src="i18n.js?v=20261206002" defer></script>
+    <script src="content.js?v=20261206002" defer></script>
+    <script src="counter.js?v=20261206002" defer></script>
+    <script src="auth.js?v=20261206002" defer></script>
+    <script src="app.js?v=20261206002" defer></script>
+    <script src="pi-console.js?v=20261206002" defer></script>
+    <script src="pi-brain.js?v=20261206002" defer></script>
 </head>
 <body>
 
 <header id="site-header">
     <div class="nav-left">
         <a href="index.html" class="logo">
-            <img class="logo-mark" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
+            <img class="logo-mark" data-cms-attr="src:site.logo" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
             <span class="logo-word"><span class="pro">PRO</span><span class="inv">INVENTIVE</span></span>
         </a>
     </div>
@@ -99,6 +100,7 @@
     <div class="sub-cards">
         <a data-cms-attr="href:pages.ascs.cards#ascs-demo.href" class="sub-card" href="demo.html">
             <div class="sub-card-img" style="background:#f0f4ff;padding:24px">
+                <img class="cms-cover" data-cms-img="pages.ascs.cards#ascs-demo.image" alt="Demo" hidden>
                 <span style="font-size:64px">🎬</span>
             </div>
             <div class="sub-card-body">
@@ -121,8 +123,9 @@
 
         <a data-cms-attr="href:pages.ascs.cards#ascs-app.href" class="sub-card" href="https://aisolar.dev/index.html" target="_blank" rel="noopener">
             <div class="sub-card-img dark-bg" style="padding:24px;text-align:center">
+                <img class="cms-cover" data-cms-img="pages.ascs.cards#ascs-app.image" alt="ASC Studio" hidden>
                 <div>
-                    <img src="img/pi-gold-logo-md.png" alt="PROINVENTIVE" style="width:48px;height:48px;border-radius:12px;margin-bottom:8px">
+                    <img data-cms-attr="src:site.logo" src="img/pi-gold-logo-md.png" alt="PROINVENTIVE" style="width:48px;height:48px;border-radius:12px;margin-bottom:8px">
                     <div style="color:#fbbf24;font-size:16px;font-weight:700">ระบบออกแบบโซลาร์เซลล์</div>
                     <div style="color:#94a3b8;font-size:13px">ครบวงจรในที่เดียว</div>
                 </div>
@@ -140,7 +143,7 @@
     <div class="container">
         <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0">
             <a href="index.html" class="logo">
-                <img class="logo-mark" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
+                <img class="logo-mark" data-cms-attr="src:site.logo" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
                 <span class="logo-word"><span class="pro">PRO</span><span class="inv">INVENTIVE</span></span>
             </a>
             <div class="fb-links">

@@ -63,8 +63,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261206001">
-    <link rel="stylesheet" href="pi-console.css?v=20261206001">
+    <link rel="stylesheet" href="style.css?v=20261206002">
+    <link rel="stylesheet" href="pi-console.css?v=20261206002">
 
     <!-- Warm Donut Theme -->
     <style>
@@ -254,16 +254,16 @@
     }
     </style>
 
-    <script src="i18n.js?v=20261206001" defer></script>
-    <script src="content.js?v=20261206001" defer></script>
-    <script src="counter.js?v=20261206001" defer></script>
-    <script src="auth.js?v=20261206001" defer></script>
-    <script src="app.js?v=20261206001" defer></script>
-    <script src="thmap.js?v=20261206001" defer></script>
-    <script src="dashboard.js?v=20261206001" defer></script>
-    <script src="pi-console.js?v=20261206001" defer></script>
-    <script src="pi-brain.js?v=20261206001" defer></script>
-    <script src="okmd-bridge.js?v=20261206001" defer></script>
+    <script src="i18n.js?v=20261206002" defer></script>
+    <script src="content.js?v=20261206002" defer></script>
+    <script src="counter.js?v=20261206002" defer></script>
+    <script src="auth.js?v=20261206002" defer></script>
+    <script src="app.js?v=20261206002" defer></script>
+    <script src="thmap.js?v=20261206002" defer></script>
+    <script src="dashboard.js?v=20261206002" defer></script>
+    <script src="pi-console.js?v=20261206002" defer></script>
+    <script src="pi-brain.js?v=20261206002" defer></script>
+    <script src="okmd-bridge.js?v=20261206002" defer></script>
     <script src="config/okmd-config.js" defer></script>
 </head>
 <body data-i18n-title="meta.title" data-i18n-desc="meta.desc">
@@ -272,7 +272,7 @@
 <header id="site-header">
     <div class="nav-left">
         <a href="index.html" class="logo">
-            <img class="logo-mark" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
+            <img class="logo-mark" data-cms-attr="src:site.logo" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
             <span class="logo-word"><span class="pro">PRO</span><span class="inv">INVENTIVE</span></span>
         </a>
     </div>
@@ -361,7 +361,7 @@
     <!-- ================= HERO (Warm Donut) ================= -->
     <section class="wd-hero" style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap">
         <div class="hero-mascot-wrap">
-            <img class="hero-mascot" src="img/pi-robot-wave.png" alt="Pi Mascot">
+            <img class="hero-mascot" data-cms-attr="src:pages.index.hero.mascot" src="img/pi-robot-wave.png" alt="Pi Mascot">
             <div class="mascot-eyes">
                 <div class="mascot-eye left"></div>
                 <div class="mascot-eye right"></div>
@@ -389,7 +389,7 @@
                 <text><textPath data-cms="pages.index.donut#d-green.label" href="#arcGreen" startOffset="50%" text-anchor="middle">Energy Platform</textPath></text>
             </svg>
             <div class="wd-donut-hole">
-                <img src="img/pi-gold-logo-md.png" alt="PROINVENTIVE">
+                <img data-cms-attr="src:pages.index.donutLogo" src="img/pi-gold-logo-md.png" alt="PROINVENTIVE">
             </div>
         </div>
         <div class="wd-donut-legend">
@@ -550,7 +550,7 @@
         <div class="wd-prod-grid">
             <div class="wd-prod-card" onclick="openGallery('asc-studio','ASC Studio')">
                 <div class="prod-head">
-                    <img class="prod-ico" src="img/promo/asc-studio/ascs.ico" alt="ASC Studio">
+                    <img class="prod-ico" data-cms-attr="src:pages.index.softwareCards#sw-asc.icon" src="img/promo/asc-studio/ascs.ico" alt="ASC Studio">
                     <h4 data-cms="pages.index.softwareCards#sw-asc.title">ASC Studio</h4>
                 </div>
                 <p data-cms="pages.index.softwareCards#sw-asc.desc">ระบบออกแบบ Solar PV ครบวงจร</p>
@@ -558,7 +558,7 @@
             </div>
             <div class="wd-prod-card" onclick="openGallery('asc-architect','ASC Architect')">
                 <div class="prod-head">
-                    <img class="prod-ico" src="img/promo/asc-architect/asc_architect.ico" alt="ASC Architect">
+                    <img class="prod-ico" data-cms-attr="src:pages.index.softwareCards#sw-arch.icon" src="img/promo/asc-architect/asc_architect.ico" alt="ASC Architect">
                     <h4 data-cms="pages.index.softwareCards#sw-arch.title">ASC Architect</h4>
                 </div>
                 <p data-cms="pages.index.softwareCards#sw-arch.desc">ระบบออกแบบสถาปัตยกรรมครบวงจร</p>
@@ -566,7 +566,7 @@
             </div>
             <div class="wd-prod-card" onclick="openGallery('project-plan','Project Plan')">
                 <div class="prod-head">
-                    <img class="prod-ico" src="img/promo/asc-studio/ascs.ico" alt="Project Plan">
+                    <img class="prod-ico" data-cms-attr="src:pages.index.softwareCards#sw-plan.icon" src="img/promo/asc-studio/ascs.ico" alt="Project Plan">
                     <h4 data-cms="pages.index.softwareCards#sw-plan.title">Project Plan</h4>
                 </div>
                 <p data-cms="pages.index.softwareCards#sw-plan.desc">Plan S-curve Weekly Daily report</p>
@@ -640,7 +640,7 @@
                 <div class="wd-contact-hours" data-i18n="cta.hours">จันทร์–ศุกร์ 08:00–17:00 น.</div>
             </div>
             <div class="wd-console-cta" id="console">
-                <img src="img/pi-robot-desk.jpg" alt="Pi Robot" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:16px;border:3px solid #fed7aa;box-shadow:0 4px 16px rgba(217,119,6,.15)">
+                <img data-cms-attr="src:pages.index.consoleImage" src="img/pi-robot-desk.jpg" alt="Pi Robot" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:16px;border:3px solid #fed7aa;box-shadow:0 4px 16px rgba(217,119,6,.15)">
                 <h3>Console · Chat with Ai-Pi</h3>
                 <p>สอบถามข้อมูลผลิตภัณฑ์ ขอคำปรึกษาด้านพลังงาน หรือเริ่มใช้งานระบบได้ทันที ผ่าน Pi Console</p>
                 <button class="cta-btn js-open-pi">เปิด Console ↗</button>
@@ -665,6 +665,16 @@ var galleryData={
   'asc-architect':{images:['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg','06.jpg','07.jpg','08.jpg','09.jpg','10.jpg','11.jpg'],path:'img/promo/asc-architect/'},
   'project-plan':{images:['01.jpg','02.jpg','03.jpg','04.jpg','05.jpg','06.jpg','07.jpg','08.jpg','09.jpg','10.jpg'],path:'img/promo/project-plan/'}
 };
+// แกลเลอรีแก้ได้จาก Admin CMS › รูปภาพและไอคอน (pages.index.galleries)
+document.addEventListener('cms:ready',function(e){
+  var g=e.detail&&e.detail.pages&&e.detail.pages.index&&e.detail.pages.index.galleries;
+  if(!g) return;
+  Object.keys(g).forEach(function(id){
+    var src=g[id]||{};
+    galleryData[id]={path:src.path||'',images:(src.images||[]).filter(Boolean),videos:(src.videos||[]).filter(function(v){return v&&v.file;})};
+  });
+});
+function gfile(path,f){return (f.indexOf('/')>=0||/^https?:/i.test(f))?f:path+f;}
 var galleryCurrentIdx=0,galleryItems=[],galleryCurrentPath='';
 function openGallery(id,title){
   var d=galleryData[id];if(!d)return;
@@ -676,12 +686,12 @@ function openGallery(id,title){
   galleryItems.forEach(function(item,i){
     if(item.type==='img'){
       var img=document.createElement('img');
-      img.src=d.path+item.file;img.alt=title+' '+item.file;img.loading='lazy';
+      img.src=gfile(d.path,item.file);img.alt=title+' '+item.file;img.loading='lazy';
       img.onclick=function(){galleryCurrentIdx=i;showFullItem()};
       g.appendChild(img);
     }else{
       var wrap=document.createElement('div');wrap.style.cssText='position:relative;cursor:pointer';
-      var vid=document.createElement('video');vid.src=d.path+item.file;vid.muted=true;vid.preload='metadata';
+      var vid=document.createElement('video');vid.src=gfile(d.path,item.file);vid.muted=true;vid.preload='metadata';
       vid.style.cssText='width:100%;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.3)';
       var lbl=document.createElement('div');
       lbl.style.cssText='position:absolute;bottom:8px;left:8px;right:8px;background:rgba(0,0,0,.7);color:#fbbf24;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;text-align:center';
@@ -700,10 +710,10 @@ function showFullItem(){
   var existingVid=fullEl.querySelector('video');
   if(existingVid)existingVid.remove();
   if(item.type==='img'){
-    imgEl.src=galleryCurrentPath+item.file;imgEl.style.display='';
+    imgEl.src=gfile(galleryCurrentPath,item.file);imgEl.style.display='';
   }else{
     imgEl.style.display='none';
-    var vid=document.createElement('video');vid.src=galleryCurrentPath+item.file;
+    var vid=document.createElement('video');vid.src=gfile(galleryCurrentPath,item.file);
     vid.controls=true;vid.autoplay=true;vid.style.cssText='max-width:85vw;max-height:85vh;border-radius:8px';
     fullEl.insertBefore(vid,fullEl.querySelector('.wd-gallery-nav'));
   }
@@ -745,7 +755,7 @@ document.addEventListener('keydown',function(e){
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="index.html" class="logo">
-                    <img class="logo-mark" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
+                    <img class="logo-mark" data-cms-attr="src:site.logo" src="img/pi-gold-logo-sm.png" alt="PROINVENTIVE">
                     <span class="logo-word"><span class="pro">PRO</span><span class="inv">INVENTIVE</span></span>
                 </a>
                 <div class="footer-contact">
@@ -881,7 +891,7 @@ document.addEventListener('keydown',function(e){
 @media(max-width:600px){#free-trial-float{right:10px}#free-trial-float img{width:72px;height:72px;border-radius:14px}}
 </style>
 <a href="https://aisolar.dev/trial/" target="_blank" rel="noopener" id="free-trial-float">
-    <img src="img/free-trial-icon.png" alt="Free trial ASC Studio">
+    <img data-cms-attr="src:pages.index.freeTrialIcon" src="img/free-trial-icon.png" alt="Free trial ASC Studio">
 </a>
 
 <script>
@@ -891,6 +901,14 @@ document.addEventListener('keydown',function(e){
     if(!box||!legend||!window.matchMedia('(hover:hover)').matches) return;
     var items=legend.querySelectorAll('.wd-legend-item[data-bubbles]'), timers=[], cache={};
     var SCATTER=[[0,-70],[112,10],[0,90]]; // ตำแหน่ง (x,y) ของวง 1-3 เทียบกับแถบเมนูที่ชี้
+    function bubbleSrc(n){n=n.trim();return n.indexOf('/')>=0||/^https?:/i.test(n)?n:'img/hover/'+n+'.jpg';}
+    // รูปวงกลมแก้ได้จาก Admin CMS › รูปภาพและไอคอน (pages.index.donut#<id>.bubbles)
+    document.addEventListener('cms:ready',function(e){
+        var donut=e.detail&&e.detail.pages&&e.detail.pages.index&&e.detail.pages.index.donut;
+        if(!Array.isArray(donut)) return;
+        var byId={'d-blue':'.wd-li-blue','d-purple':'.wd-li-purple','d-green':'.wd-li-green','d-amber':'.wd-li-amber'};
+        donut.forEach(function(d){var el=byId[d.id]&&legend.querySelector(byId[d.id]);if(el&&Array.isArray(d.bubbles))el.setAttribute('data-bubbles',d.bubbles.filter(Boolean).join(','));});
+    });
     function clear(){document.body.classList.remove('wd-bubbling');timers.forEach(clearTimeout);timers=[];box.querySelectorAll('.wd-bubble').forEach(function(b){b.classList.remove('show')});}
     function layout(){
         var r=legend.getBoundingClientRect(), w=box.parentNode.getBoundingClientRect();
@@ -906,7 +924,7 @@ document.addEventListener('keydown',function(e){
             var side=box.classList.contains('side'), lr=legend.getBoundingClientRect(), ir=it.getBoundingClientRect();
             names.forEach(function(n,i){
                 var d=document.createElement('div'); d.className='wd-bubble';
-                var im=new Image(); im.src='img/hover/'+n.trim()+'.jpg'; im.alt=''; d.appendChild(im); cache[n]=im;
+                var im=new Image(); im.src=bubbleSrc(n); im.alt=''; d.appendChild(im); cache[n]=im;
                 if(side){var p=SCATTER[i]||[0,0]; d.style.left=p[0]+'px'; d.style.top=(ir.top-lr.top+ir.height/2-66+p[1])+'px';}
                 box.appendChild(d);
                 timers.push(setTimeout(function(){d.classList.add('show')},40+i*110));
@@ -915,7 +933,7 @@ document.addEventListener('keydown',function(e){
     });
     legend.addEventListener('mouseleave',clear);
     // โหลดรูปล่วงหน้าเมื่อเมาส์เข้าใกล้
-    legend.addEventListener('mouseenter',function(){items.forEach(function(it){it.getAttribute('data-bubbles').split(',').forEach(function(n){if(!cache[n]){var im=new Image();im.src='img/hover/'+n.trim()+'.jpg';cache[n]=im;}})});},{once:true});
+    legend.addEventListener('mouseenter',function(){items.forEach(function(it){it.getAttribute('data-bubbles').split(',').forEach(function(n){if(!cache[n]){var im=new Image();im.src=bubbleSrc(n);cache[n]=im;}})});},{once:true});
 })();
 </script>
 </body>

@@ -4,7 +4,9 @@
      data-cms="pages.index.hero.title"          -> textContent
      data-cms-tpl="📞 {}"                        -> wrap the value
      data-cms-rest="cls"                         -> words after the first go in <span class="cls">
-     data-cms-attr="href:path, poster:path"     -> attributes (tel:/mailto: prefix kept)
+     data-cms-attr="href:path, poster:path"     -> attributes (tel:/mailto: prefix kept;
+                                                   src/poster ที่เป็น path ในเว็บจะเติม base ของ content.js ให้)
+     data-cms-img="path"                         -> <img>: ค่าว่าง = ซ่อนรูป (hidden) · มีค่า = ใส่ src และแสดง
      data-cms-show="footer.products#ft-ai.visible" -> false hides the element
    Path segments: "key", "0" (array index), "key#id" (array item with that id).
    Values {th,en} follow the current language. ?nocms skips everything.
@@ -89,8 +91,14 @@
                 var path = pair.slice(i + 1).trim();
                 var v = text(path);
                 if (v == null || v === "") return warn(path);
-                setAttr(el, name, v);
+                setAttr(el, name, (name === "src" || name === "poster") ? withBase(v) : v);
             });
+        });
+
+        root.querySelectorAll("[data-cms-img]").forEach(function (el) {
+            var v = text(el.getAttribute("data-cms-img"));
+            if (v) { el.src = withBase(v); el.hidden = false; }
+            else { el.hidden = true; }
         });
 
         root.querySelectorAll("[data-cms-show]").forEach(function (el) {
@@ -104,6 +112,7 @@
 
     var src = document.currentScript && document.currentScript.src;
     var base = src ? src.replace(/[^/]+$/, "") : "";
+    function withBase(v) { return /^(https?:|data:|\/\/|\/)/i.test(v) ? v : base + v; }
 
     fetch(base + "content.json?t=" + Date.now())
         .then(function (r) {
@@ -112,10 +121,11 @@
         })
         .then(function (d) {
             data = d;
+            var ready = function () { apply(); document.dispatchEvent(new CustomEvent("cms:ready", { detail: d })); };
             if (document.readyState === "loading") {
-                document.addEventListener("DOMContentLoaded", function () { apply(); });
+                document.addEventListener("DOMContentLoaded", ready);
             } else {
-                apply();
+                ready();
             }
         })
         .catch(function (e) {
