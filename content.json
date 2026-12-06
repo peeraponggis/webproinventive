@@ -1,6 +1,6 @@
 {
   "_version": "1.0.0",
-  "_updated": "2026-12-05",
+  "_updated": "2026-12-06",
   "nav": {
     "menus": [
       {
@@ -714,8 +714,8 @@
     "index": {
       "hero": {
         "badge": {
-          "th": "Innovative Clean Energy Solution Provider",
-          "en": "Innovative Clean Energy Solution Provider"
+          "th": "Innovative Clean Energy Solution Provider [https://pi.aisolar.dev]",
+          "en": "Innovative Clean Energy Solution Provider [https://pi.aisolar.dev]"
         },
         "title": "PROINVENTIVE    ECOSYSTEMS"
       },
