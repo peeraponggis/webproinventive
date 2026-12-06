@@ -63,8 +63,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261205002">
-    <link rel="stylesheet" href="pi-console.css?v=20261205002">
+    <link rel="stylesheet" href="style.css?v=20261206001">
+    <link rel="stylesheet" href="pi-console.css?v=20261206001">
 
     <!-- Warm Donut Theme -->
     <style>
@@ -113,6 +113,19 @@
     .wd-li-purple{background:linear-gradient(160deg,#9b6df0 0%,#7c3aed 40%,#6d28d9 100%);box-shadow:0 4px 14px rgba(124,58,237,.35),inset 0 1px 0 rgba(255,255,255,.15)}
     .wd-li-green{background:linear-gradient(160deg,#2dd4a0 0%,#059669 40%,#047857 100%);box-shadow:0 4px 14px rgba(5,150,105,.35),inset 0 1px 0 rgba(255,255,255,.15)}
     .wd-li-amber{background:linear-gradient(160deg,#fbbf24 0%,#d97706 40%,#b45309 100%);box-shadow:0 4px 14px rgba(217,119,6,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+    /* ── Hover: เคอร์เซอร์แดง + วงกลมรูปโปรแกรมของเมนูนั้น ── */
+    .wd-donut-wrap{position:relative}
+    .wd-legend-item{cursor:url(img/hover/cursor-red.png) 3 2,pointer}
+    .wd-hover-bubbles{position:absolute;pointer-events:none;z-index:6}
+    .wd-hover-bubbles.side{top:0;width:0;height:100%}
+    .wd-hover-bubbles.below{left:0;right:0;top:100%;height:0;display:flex;justify-content:center;gap:16px;margin-top:-28px}
+    .wd-bubble{width:132px;height:132px;border-radius:50%;border:4px solid #c8842f;box-shadow:0 12px 32px rgba(0,0,0,.28),0 0 0 3px #fff;overflow:hidden;background:#fff;opacity:0;transform:scale(.35) translateY(14px);transition:opacity .22s ease,transform .42s cubic-bezier(.34,1.56,.64,1)}
+    .wd-hover-bubbles.side .wd-bubble{position:absolute}
+    .wd-hover-bubbles.below .wd-bubble{position:relative;width:104px;height:104px}
+    .wd-bubble img{width:100%;height:100%;object-fit:cover;display:block}
+    .wd-bubble.show{opacity:1;transform:none}
+    body.wd-bubbling #free-trial-float{opacity:0;pointer-events:none;transition:opacity .2s}
+    @media(hover:none),(max-width:900px){.wd-hover-bubbles{display:none!important}.wd-legend-item{cursor:pointer}}
 
     /* ── About Section (Warm) ── */
     .wd-about{background:linear-gradient(180deg,#fff7ed,#fffbf5);padding:60px 24px;border-top:1px solid #fed7aa}
@@ -241,16 +254,16 @@
     }
     </style>
 
-    <script src="i18n.js?v=20261205002" defer></script>
-    <script src="content.js?v=20261205002" defer></script>
-    <script src="counter.js?v=20261205002" defer></script>
-    <script src="auth.js?v=20261205002" defer></script>
-    <script src="app.js?v=20261205002" defer></script>
-    <script src="thmap.js?v=20261205002" defer></script>
-    <script src="dashboard.js?v=20261205002" defer></script>
-    <script src="pi-console.js?v=20261205002" defer></script>
-    <script src="pi-brain.js?v=20261205002" defer></script>
-    <script src="okmd-bridge.js?v=20261205002" defer></script>
+    <script src="i18n.js?v=20261206001" defer></script>
+    <script src="content.js?v=20261206001" defer></script>
+    <script src="counter.js?v=20261206001" defer></script>
+    <script src="auth.js?v=20261206001" defer></script>
+    <script src="app.js?v=20261206001" defer></script>
+    <script src="thmap.js?v=20261206001" defer></script>
+    <script src="dashboard.js?v=20261206001" defer></script>
+    <script src="pi-console.js?v=20261206001" defer></script>
+    <script src="pi-brain.js?v=20261206001" defer></script>
+    <script src="okmd-bridge.js?v=20261206001" defer></script>
     <script src="config/okmd-config.js" defer></script>
 </head>
 <body data-i18n-title="meta.title" data-i18n-desc="meta.desc">
@@ -380,27 +393,28 @@
             </div>
         </div>
         <div class="wd-donut-legend">
-            <a data-cms-attr="href:pages.index.donut#d-blue.href" class="wd-legend-item wd-li-blue" href="ascs.html">
+            <a data-cms-attr="href:pages.index.donut#d-blue.href" class="wd-legend-item wd-li-blue" href="ascs.html" data-bubbles="studio-demo,studio-pkg,studio-app">
                 <div class="wd-legend-dot"></div>
                 <h4 data-cms="pages.index.donut#d-blue.label">Solar PV Design</h4>
                 <span data-cms="pages.index.donut#d-blue.sub" class="wd-legend-sub">ASC Studio</span>
             </a>
-            <a class="wd-legend-item wd-li-purple" href="javascript:void(0)" onclick="openGallery('asc-architect','ASC Architect')">
+            <a class="wd-legend-item wd-li-purple" href="javascript:void(0)" data-bubbles="architect,architect-2d,architect-sld" onclick="openGallery('asc-architect','ASC Architect')">
                 <div class="wd-legend-dot"></div>
                 <h4 data-cms="pages.index.donut#d-purple.label">Architectural Design</h4>
                 <span data-cms="pages.index.donut#d-purple.sub" class="wd-legend-sub">ASC Architect</span>
             </a>
-            <a data-cms-attr="href:pages.index.donut#d-green.href" class="wd-legend-item wd-li-green" href="platform.html">
+            <a data-cms-attr="href:pages.index.donut#d-green.href" class="wd-legend-item wd-li-green" href="platform.html" data-bubbles="pvcal,survey,solarmatch">
                 <div class="wd-legend-dot"></div>
                 <h4 data-cms="pages.index.donut#d-green.label">Energy Platform</h4>
                 <span data-cms="pages.index.donut#d-green.sub" class="wd-legend-sub">PVCAL · Site Survey</span>
             </a>
-            <a data-cms-attr="href:pages.index.donut#d-amber.href" class="wd-legend-item wd-li-amber" href="demo.html">
+            <a data-cms-attr="href:pages.index.donut#d-amber.href" class="wd-legend-item wd-li-amber" href="demo.html" data-bubbles="pitasks,boq,crm">
                 <div class="wd-legend-dot"></div>
                 <h4 data-cms="pages.index.donut#d-amber.label">Project Dashboard</h4>
                 <span data-cms="pages.index.donut#d-amber.sub" class="wd-legend-sub">CRM-Pi · BoQ · Pi Tasks</span>
             </a>
         </div>
+        <div class="wd-hover-bubbles side" id="wdBubbles" aria-hidden="true"></div>
     </div>
 
     <!-- ================= PROJECT DASHBOARD ================= -->
@@ -870,5 +884,39 @@ document.addEventListener('keydown',function(e){
     <img src="img/free-trial-icon.png" alt="Free trial ASC Studio">
 </a>
 
+<script>
+/* Hover เมนู Ecosystem → วงกลมรูปโปรแกรมของหน้านั้นโผล่ข้างเมนู (เดสก์ท็อปเท่านั้น) */
+(function(){
+    var box=document.getElementById('wdBubbles'), legend=document.querySelector('.wd-donut-legend');
+    if(!box||!legend||!window.matchMedia('(hover:hover)').matches) return;
+    var items=legend.querySelectorAll('.wd-legend-item[data-bubbles]'), timers=[], cache={};
+    var SCATTER=[[0,-70],[112,10],[0,90]]; // ตำแหน่ง (x,y) ของวง 1-3 เทียบกับแถบเมนูที่ชี้
+    function clear(){document.body.classList.remove('wd-bubbling');timers.forEach(clearTimeout);timers=[];box.querySelectorAll('.wd-bubble').forEach(function(b){b.classList.remove('show')});}
+    function layout(){
+        var r=legend.getBoundingClientRect(), w=box.parentNode.getBoundingClientRect();
+        var side=(window.innerWidth-r.right)>=290; // ต้องมีที่ว่างขวาพอ 3 วง ไม่งั้นแสดงเป็นแถวใต้เมนู
+        box.className='wd-hover-bubbles '+(side?'side':'below');
+        box.style.left=side?(r.right-w.left+12)+'px':'';
+    }
+    items.forEach(function(it){
+        it.addEventListener('mouseenter',function(){
+            clear(); layout(); document.body.classList.add('wd-bubbling');
+            var names=it.getAttribute('data-bubbles').split(',');
+            box.innerHTML='';
+            var side=box.classList.contains('side'), lr=legend.getBoundingClientRect(), ir=it.getBoundingClientRect();
+            names.forEach(function(n,i){
+                var d=document.createElement('div'); d.className='wd-bubble';
+                var im=new Image(); im.src='img/hover/'+n.trim()+'.jpg'; im.alt=''; d.appendChild(im); cache[n]=im;
+                if(side){var p=SCATTER[i]||[0,0]; d.style.left=p[0]+'px'; d.style.top=(ir.top-lr.top+ir.height/2-66+p[1])+'px';}
+                box.appendChild(d);
+                timers.push(setTimeout(function(){d.classList.add('show')},40+i*110));
+            });
+        });
+    });
+    legend.addEventListener('mouseleave',clear);
+    // โหลดรูปล่วงหน้าเมื่อเมาส์เข้าใกล้
+    legend.addEventListener('mouseenter',function(){items.forEach(function(it){it.getAttribute('data-bubbles').split(',').forEach(function(n){if(!cache[n]){var im=new Image();im.src='img/hover/'+n.trim()+'.jpg';cache[n]=im;}})});},{once:true});
+})();
+</script>
 </body>
 </html>
