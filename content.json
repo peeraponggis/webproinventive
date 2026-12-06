@@ -1188,7 +1188,7 @@
     },
     "ascs": {
       "hero": {
-        "title": "Solar PV Design",
+        "title": "Solar 3D Design",
         "sub": {
           "th": "ASC Studio — ระบบออกแบบโซลาร์เซลล์ครบวงจรในที่เดียว",
           "en": "ASC Studio — Complete solar cell design system in one place"
@@ -1208,7 +1208,7 @@
             "th": "ดูคลิปสาธิต →",
             "en": "Watch demos →"
           },
-          "image": ""
+          "image": "img/cms/mxb7eb15-screenshot-2026-12-06-090445.jpg"
         },
         {
           "id": "ascs-pkg",
@@ -1229,8 +1229,8 @@
           "id": "ascs-app",
           "title": "ASC Studio",
           "desc": {
-            "th": "เปิดใช้งานระบบออกแบบ Solar PV ออนไลน์ — ออกแบบ คำนวณ ส่งออก ครบจบในเว็บ",
-            "en": "Open the online Solar PV design system — design, calculate, export all in web"
+            "th": "เปิดใช้งานระบบออกแบบ Solar 3D ออนไลน์ — ออกแบบ คำนวณ ส่งออก ครบจบในเว็บ",
+            "en": "Open the online Solar 3D design system — design, calculate, export all in web"
           },
           "href": "https://aisolar.dev/trial/",
           "icon": "⚡",
