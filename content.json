@@ -761,7 +761,7 @@
         {
           "id": "d-amber",
           "label": "Project Dashboard",
-          "sub": "CRM-Pi · BoQ · Pi Tasks",
+          "sub": "",
           "href": "demo.html",
           "color": "amber",
           "bubbles": [
@@ -776,8 +776,8 @@
           "id": "sw-asc",
           "title": "ASC Studio",
           "desc": {
-            "th": "ระบบออกแบบ Solar PV ครบวงจร",
-            "en": "Complete Solar PV design system"
+            "th": "ระบบออกแบบ Solar 3D ครบวงจร",
+            "en": "Complete Solar 3D design system"
           },
           "icon": "img/promo/asc-studio/ascs.ico",
           "gallery": "asc-studio",
@@ -787,8 +787,8 @@
           "id": "sw-arch",
           "title": "ASC Architect",
           "desc": {
-            "th": "ระบบออกแบบสถาปัตยกรรมครบวงจร",
-            "en": "Complete architectural design system"
+            "th": "ระบบออกแบบสถาปัตยกรรม",
+            "en": "Architectural design system"
           },
           "icon": "img/promo/asc-architect/asc_architect.ico",
           "gallery": "asc-architect",
